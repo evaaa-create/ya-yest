@@ -544,3 +544,75 @@ body:has(#style:target)      .bottom-nav a[data-nav="style"] {
 /* ---------- Прогресс и дни подряд ---------- */
 .streak { color: var(--accent-2); font-weight: 700; margin-bottom: 14px; }
 .progress { color: var(--accent-2); font-weight: 700; margin-bottom: 12px; }
+/* ---------- Свои цвета ---------- */
+.color-row { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 14px; }
+.color-row label { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+input[type="color"] {
+  width: 48px; height: 48px;
+  border: 2px solid var(--accent); border-radius: 50%;
+  background: none; padding: 0; cursor: pointer;
+}
+/* ---------- Кнопка «Войти в реальность» ---------- */
+.btn-enter { margin-top: 12px; }
+#reality > .btn-enter { display: block; width: 100%; margin: 0 0 16px; }
+
+/* ---------- Режим погружения ---------- */
+.immersion {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 32px; text-align: center; cursor: pointer;
+  background: var(--black);
+}
+.immersion[hidden] { display: none; }
+
+.immersion-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  filter: blur(14px) brightness(.45) saturate(1.2);
+  transform: scale(1.1);
+}
+.immersion::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 40%, var(--bg-glow-a), transparent 60%),
+              linear-gradient(180deg, rgba(23, 21, 34, .55), rgba(23, 21, 34, .85));
+}
+.immersion > * { position: relative; }
+
+.immersion-close {
+  position: absolute; top: 18px; right: 18px;
+  width: 44px; height: 44px; border: none; border-radius: 50%;
+  font-size: 1.1rem; color: #fff; cursor: pointer;
+  background: rgba(255, 255, 255, .15);
+}
+
+.immersion-sphere { color: var(--accent-2); letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; margin-bottom: 18px; min-height: 1.2em; }
+.immersion-line {
+  font-family: var(--font-title);
+  font-size: 1.7rem; line-height: 1.4;
+  max-width: 560px;
+  opacity: 0;
+  text-shadow: 0 0 18px var(--accent);
+}
+.immersion-line.show { animation: dreamIn 1.6s ease forwards; }
+.immersion-hint { position: absolute !important; bottom: 28px; font-size: .78rem; color: var(--text-soft); opacity: .7; }
+
+@keyframes dreamIn {
+  from { opacity: 0; transform: translateY(14px) scale(.97); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+/* ---------- Доска желаний ---------- */
+.board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.board-tile {
+  position: relative; margin: 0; padding: 8px;
+  border-radius: 18px; background: rgba(255, 255, 255, .08);
+  border: 1.5px solid var(--card-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+}
+.board-tile img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 8px; }
+.board-tile input[type="text"] { margin: 0; padding: 8px 10px; font-size: .82rem; border-radius: 12px; }
+.board-del {
+  position: absolute; top: 14px; right: 14px;
+  width: 30px; height: 30px; border: none; border-radius: 50%;
+  background: rgba(23, 21, 34, .75); color: #fff; cursor: pointer;
+}
+@media (min-width: 700px) { .board { grid-template-columns: repeat(3, 1fr); } }

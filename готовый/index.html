@@ -37,6 +37,8 @@
           и я начинаю прямо сейчас.
         </p>
         <a href="#practice" class="btn btn-big">Начать практику дня ♡</a>
+                <button type="button" class="btn btn-ghost btn-enter" data-immersion-open>Войти в мою реальность ✦</button>
+                <p class="streak" id="streak"></p>
       </div>
 
       <h2 class="section-title">Мой путь</h2>
@@ -78,6 +80,7 @@
       </p>
 
       <!-- Фото лучшей версии -->
+             <button type="button" class="btn btn-big btn-enter" data-immersion-open>Войти в мою реальность ✦</button>
       <div class="card best-me">
         <h3>✨ Лучшая версия меня</h3>
         <p class="hint">Загрузи фото, на котором ты — такая, какой хочешь быть. Фото останется только на твоём устройстве.</p>
@@ -164,12 +167,20 @@
         <input type="text" data-save="tasks-property-3" placeholder="Шаг 3">
       </details>
     </section>
+          <!-- Доска желаний -->
+      <div class="card board-card">
+        <h3>🌸 Доска желаний</h3>
+        <p class="hint">Добавляй картинки своей жизни и подписывай их в настоящем времени: «Я живу в…», «Я езжу на…».</p>
+        <label class="btn btn-ghost" for="board-input">+ Добавить картинки</label>
+        <input type="file" id="board-input" accept="image/*" multiple hidden>
+        <div class="board" id="board"></div>
+      </div>
 
     <!-- ===================== ПРАКТИКА ДНЯ ===================== -->
     <section class="screen" id="practice">
       <h2 class="section-title">🌙 Практика дня</h2>
       <p class="lead">Пять коротких шагов. Отмечай их — и входи в состояние, из которого легко действовать.</p>
-
+      <p class="progress" id="practice-progress"></p>
       <div class="card steps">
         <label class="step">
           <input type="checkbox" data-save="practice-1">
@@ -333,6 +344,15 @@
 
       <div class="card">
         <h3>🎨 Моя палитра</h3>
+              <div class="card">
+        <h3>🖌 Свои цвета</h3>
+        <p class="hint">Выбери главный и второй цвета. Они применятся ко всему приложению.</p>
+        <div class="color-row">
+          <label>Главный <input type="color" id="color-accent" value="#F45AA5"></label>
+          <label>Второй <input type="color" id="color-accent2" value="#65D6CE"></label>
+        </div>
+        <button type="button" class="btn btn-ghost" id="color-reset">Вернуть цвета темы</button>
+      </div>
         <div class="palette">
           <span style="--c:#8B174A"><i></i>Gothic Burgundy</span>
           <span style="--c:#F45AA5"><i></i>Diva Pink</span>
@@ -355,6 +375,14 @@
     <a href="#money"      data-nav="money"><span>💸</span>Деньги</a>
     <a href="#style"      data-nav="style"><span>🎀</span>Стиль</a>
   </nav>
+    <!-- Режим погружения -->
+  <div class="immersion" id="immersion" hidden>
+    <div class="immersion-bg" id="immersion-bg"></div>
+    <button type="button" class="immersion-close" id="immersion-close" aria-label="Закрыть">✕</button>
+    <p class="immersion-sphere" id="immersion-sphere"></p>
+    <p class="immersion-line" id="immersion-line"></p>
+    <p class="immersion-hint">нажми на экран, чтобы идти дальше</p>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
