@@ -1,0 +1,16 @@
+{
+  "name": "Я есть",
+  "short_name": "Я есть",
+  "description": "Приложение для манифестации и жизни из желаемого состояния",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171522",
+  "theme_color": "#171522",
+  "lang": "ru",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

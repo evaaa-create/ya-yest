@@ -616,3 +616,56 @@ input[type="color"] {
   background: rgba(23, 21, 34, .75); color: #fff; cursor: pointer;
 }
 @media (min-width: 700px) { .board { grid-template-columns: repeat(3, 1fr); } }
+/* ---------- Плавающие украшения и сердечки ---------- */
+.floaters { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.floaters span {
+  position: absolute; bottom: -40px;
+  font-size: 1.5rem; color: var(--accent); opacity: .45;
+  text-shadow: 0 0 12px var(--accent);
+  animation: rise 16s linear infinite;
+}
+@keyframes rise {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: .5; }
+  90%  { opacity: .4; }
+  100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+
+.tap-heart {
+  position: fixed; z-index: 200; pointer-events: none;
+  font-size: 1.6rem; color: var(--accent);
+  text-shadow: 0 0 10px var(--accent);
+  transform: translate(-50%, -50%);
+  animation: tapFloat .9s ease-out forwards;
+}
+@keyframes tapFloat {
+  to { transform: translate(-50%, -140%) scale(1.5); opacity: 0; }
+}
+
+.no-anim .sparkles, .no-anim .floaters { display: none; }
+.no-anim * { animation: none !important; }
+
+.font-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 14px; }
+.font-row .btn { padding: 8px 16px; }
+.toggle { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-weight: 600; }
+.toggle input { width: 20px; height: 20px; accent-color: var(--accent); }
+/* ---------- Напоминание ---------- */
+.reminder {
+  background: linear-gradient(90deg, var(--accent-dark), var(--violet));
+  border-radius: 16px; padding: 12px 16px; margin-bottom: 14px;
+  font-weight: 700; box-shadow: 0 0 16px var(--bg-glow-a);
+}
+.reminder[hidden] { display: none; }
+.reminder a { text-decoration: underline; }
+
+input[type="time"] {
+  padding: 10px 14px; border-radius: 14px; margin-bottom: 8px;
+  border: 1.5px solid var(--card-border); background: rgba(23, 21, 34, .55);
+  color: var(--text); font-family: var(--font-body); font-size: 1rem;
+}
+/* ---------- Метод 3-6-9 ---------- */
+.t369 { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 6px; }
+.t369 label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.t369 input { width: 20px; height: 20px; accent-color: var(--accent); }
+
+#backup-save { margin-right: 8px; margin-bottom: 8px; }

@@ -8,8 +8,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marck+Script&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -19,6 +22,14 @@
   <input type="radio" name="theme" id="t-fairy" class="theme-radio">
 
   <div class="sparkles" aria-hidden="true"></div>
+    <div class="floaters" aria-hidden="true">
+    <span style="left:8%;animation-delay:0s">♡</span>
+    <span style="left:24%;animation-delay:3s">✦</span>
+    <span style="left:45%;animation-delay:6s">★</span>
+    <span style="left:63%;animation-delay:1.5s">♡</span>
+    <span style="left:80%;animation-delay:4.5s">✦</span>
+    <span style="left:92%;animation-delay:7.5s">★</span>
+  </div>
 
   <header class="top">
     <a href="#home" class="logo">Я есть <span class="star">✦</span></a>
@@ -29,6 +40,7 @@
 
     <!-- ===================== ГЛАВНАЯ ===================== -->
     <section class="screen" id="home">
+    <p class="reminder" id="reminder" hidden>🌙 Пора на практику, она ждёт тебя ✦ <a href="#practice">Открыть</a></p>
       <div class="hero card glow">
         <p class="hero-small">✦ добро пожаловать, королева ✦</p>
         <h1>Моя жизнь в моих руках</h1>
@@ -261,6 +273,17 @@
         <summary>🔢 Метод 3-6-9</summary>
         <p>Одно желание записывается как утверждение три раза утром, шесть раз днём и девять раз вечером. Ритм помогает удерживать фокус.</p>
         <p class="tip">Как делать: выбери одну фразу и держи её 21–33 дня, чтобы почувствовать эффект привычки.</p>
+                <label class="field-label" for="t369-phrase">Моя фраза</label>
+        <div class="field">
+          <textarea id="t369-phrase" data-save="t369-phrase" rows="2" placeholder="Я…"></textarea>
+          <button type="button" class="mic" data-mic="t369-phrase" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <div class="t369">
+          <label><input type="checkbox" data-save="t369-morning"> Утро ×3</label>
+          <label><input type="checkbox" data-save="t369-day"> День ×6</label>
+          <label><input type="checkbox" data-save="t369-evening"> Вечер ×9</label>
+        </div>
+        <p class="hint" id="t369-days"></p>
       </details>
 
       <details class="tech card">
@@ -341,6 +364,34 @@
           <small>бирюза, фиолет и лёгкое сияние</small>
         </label>
       </div>
+            <div class="card">
+        <h3>⏰ Напоминание о практике</h3>
+        <p class="hint">Если ты откроешь приложение после этого времени, а практика ещё не пройдена, я мягко напомню. Уведомления в фоне появятся позже, вместе с сервером.</p>
+        <input type="time" id="remind-time" data-save="remind-time" value="09:00">
+        <label class="toggle"><input type="checkbox" id="remind-on" data-save="remind-on"> Напоминать</label>
+      </div>
+            <div class="card">
+        <h3>💾 Мои данные</h3>
+        <p class="hint">Все записи хранятся только на этом устройстве. Сохрани копию, чтобы перенести их на другой телефон или компьютер.</p>
+        <button type="button" class="btn" id="backup-save">Сохранить копию</button>
+        <label class="btn btn-ghost" for="backup-load">Загрузить копию</label>
+        <input type="file" id="backup-load" accept="application/json" hidden>
+      </div>
+
+      <div class="card">
+        <h3>🔒 О приложении</h3>
+        <p class="hint">«Я есть» не собирает и не отправляет твои записи, фото и доску желаний: всё остаётся в твоём браузере. Приложение помогает настроиться и действовать, но не заменяет врача, юриста или финансового консультанта и не гарантирует результатов.</p>
+      </div> 
+            <div class="card">
+        <h3>🔤 Шрифт заголовков</h3>
+        <div class="font-row">
+          <button type="button" class="btn btn-ghost" data-font="Pacifico">Pacifico</button>
+          <button type="button" class="btn btn-ghost" data-font="Marck Script">Marck Script</button>
+          <button type="button" class="btn btn-ghost" data-font="Comfortaa">Comfortaa</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="anim-toggle" data-save="setting-anim" checked> Блёстки и анимации</label>
+        <label class="toggle"><input type="checkbox" id="tap-toggle" data-save="setting-tap" checked> Сердечки при касании</label>
+      </div>
 
       <div class="card">
         <h3>🎨 Моя палитра</h3>
@@ -360,7 +411,7 @@
           <span style="--c:#171522"><i></i>Midnight Black</span>
           <span style="--c:#65D6CE"><i></i>Fairy Turquoise</span>
         </div>
-        <p class="hint">Скоро: свои цвета, наклейки, шрифты и анимации.</p>
+       
       </div>
     </section>
 

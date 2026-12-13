@@ -212,6 +212,107 @@ practiceBoxes.forEach(function (box) {
 });
 
 updatePractice();
+// ===== Часть 12. Метод 3-6-9 и резервная копия =====
+const t369Boxes = document.querySelectorAll('[data-save^="t369-"][type="checkbox"]');
+const t369Days = document.getElementById('t369-days');
+
+// новый день: галочки метода сбрасываются
+if (localStorage.getItem('yaest-369-day') !== today) {
+  t369Boxes.forEach(function (box) {
+    box.checked = false;
+    localStorage.setItem('yaest-' + box.dataset.save, false);
+  });
+  localStorage.setItem('yaest-369-day', today);
+}
+
+function updateT369() {
+  let done = 0;
+  t369Boxes.forEach(function (box) {
+    if (box.checked) done++;
+  });
+
+  if (done === t369Boxes.length && localStorage.getItem('yaest-369-last') !== today) {
+    const count = Number(localStorage.getItem('yaest-369-count') || 0) + 1;
+    localStorage.setItem('yaest-369-count', count);
+    localStorage.setItem('yaest-369-last', today);
+  }
+
+  const total = Number(localStorage.getItem('yaest-369-count') || 0);
+  t369Days.textContent = total > 0 ? 'Дней метода: ' + total + ' из 33 ✦' : 'Отметь утро, день и вечер, чтобы засчитать день.';
+}
+
+t369Boxes.forEach(function (box) {
+  box.addEventListener('change', updateT369);
+});
+updateT369();
+
+// --- резервная копия данных ---
+document.getElementById('backup-save').addEventListener('click', function () {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key.startsWith('yaest-')) data[key] = localStorage.getItem(key);
+  }
+
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'ya-est-kopiya-' + today + '.json';
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
+document.getElementById('backup-load').addEventListener('change', function (event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function () {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!confirm('Заменить данные на этом устройстве данными из копии?')) return;
+
+      Object.keys(data).forEach(function (key) {
+        if (key.startsWith('yaest-') && typeof data[key] === 'string') {
+          localStorage.setItem(key, data[key]);
+        }
+      });
+      location.reload();
+    } catch (error) {
+      alert('Не получилось прочитать файл. Выбери копию, сохранённую в приложении.');
+    }
+  };
+  reader.readAsText(file);
+});
+// ===== Часть 11. Напоминание о практике =====
+const remindTime = document.getElementById('remind-time');
+const remindOn = document.getElementById('remind-on');
+const reminderEl = document.getElementById('reminder');
+
+function checkReminder() {
+  if (!remindTime.value) return;
+
+  const parts = remindTime.value.split(':');
+  const dueMinutes = Number(parts[0]) * 60 + Number(parts[1]);
+  const now = new Date();
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+  let done = 0;
+  practiceBoxes.forEach(function (box) {
+    if (box.checked) done++;
+  });
+
+  const allDone = done === practiceBoxes.length;
+  reminderEl.hidden = !(remindOn.checked && nowMinutes >= dueMinutes && !allDone);
+}
+
+remindTime.addEventListener('input', checkReminder);
+remindOn.addEventListener('change', checkReminder);
+practiceBoxes.forEach(function (box) {
+  box.addEventListener('change', checkReminder);
+});
+checkReminder();
+setInterval(checkReminder, 60000);
 // ===== Часть 6. Мой стиль: тема и свои цвета =====
 const themeRadios = document.querySelectorAll('.theme-radio');
 const accentInput = document.getElementById('color-accent');
@@ -450,3 +551,47 @@ boardInput.addEventListener('change', function () {
 });
 
 renderBoard();
+// ===== Часть 9. Шрифт, анимации, сердечки =====
+const fontButtons = document.querySelectorAll('[data-font]');
+const animToggle = document.getElementById('anim-toggle');
+const tapToggle = document.getElementById('tap-toggle');
+
+function applyFont(name) {
+  document.body.style.setProperty('--font-title', '"' + name + '", "Comfortaa", cursive');
+}
+
+const savedFont = localStorage.getItem('yaest-font');
+if (savedFont) applyFont(savedFont);
+
+fontButtons.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    applyFont(btn.dataset.font);
+    localStorage.setItem('yaest-font', btn.dataset.font);
+  });
+});
+
+function applyAnimSetting() {
+  document.body.classList.toggle('no-anim', !animToggle.checked);
+}
+animToggle.addEventListener('change', applyAnimSetting);
+applyAnimSetting();
+
+document.addEventListener('pointerdown', function (event) {
+  if (!tapToggle.checked) return;
+
+  const symbols = ['♡', '✦', '★', '♥'];
+  const heart = document.createElement('span');
+  heart.className = 'tap-heart';
+  heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  heart.style.left = event.clientX + 'px';
+  heart.style.top = event.clientY + 'px';
+  document.body.appendChild(heart);
+
+  setTimeout(function () {
+    heart.remove();
+  }, 900);
+});
+// ===== Часть 10. Установка как приложение (PWA) =====
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
