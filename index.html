@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171522">
+  <title>Я есть ✦ приложение для манифестации</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marck+Script&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+  <!-- Переключатели тем (скрыты). Лейблы на экране «Мой стиль» -->
+  <input type="radio" name="theme" id="t-diva" class="theme-radio" checked>
+  <input type="radio" name="theme" id="t-gothic" class="theme-radio">
+  <input type="radio" name="theme" id="t-fairy" class="theme-radio">
+
+  <div class="sparkles" aria-hidden="true"></div>
+    <div class="floaters" aria-hidden="true">
+    <span style="left:8%;animation-delay:0s">♡</span>
+    <span style="left:24%;animation-delay:3s">✦</span>
+    <span style="left:45%;animation-delay:6s">★</span>
+    <span style="left:63%;animation-delay:1.5s">♡</span>
+    <span style="left:80%;animation-delay:4.5s">✦</span>
+    <span style="left:92%;animation-delay:7.5s">★</span>
+  </div>
+
+  <header class="top">
+    <a href="#home" class="logo">Я есть <span class="star">✦</span></a>
+    <p class="top-sub">моя жизнь — в моих руках</p>
+  </header>
+
+  <main>
+
+    <!-- ===================== ГЛАВНАЯ ===================== -->
+    <section class="screen" id="home">
+    <p class="reminder" id="reminder" hidden>🌙 Пора на практику, она ждёт тебя ✦ <a href="#practice">Открыть</a></p>
+      <div class="hero card glow">
+        <p class="hero-small">✦ добро пожаловать, королева ✦</p>
+        <h1>Моя жизнь в моих руках</h1>
+        <p class="hero-text">
+          Я хозяйка своей жизни. Я способна изменить свою реальность —
+          и я начинаю прямо сейчас.
+        </p>
+        <a href="#practice" class="btn btn-big">Начать практику дня ♡</a>
+                <button type="button" class="btn btn-ghost btn-enter" data-immersion-open>Войти в мою реальность ✦</button>
+                <p class="streak" id="streak"></p>
+      </div>
+
+      <h2 class="section-title">Мой путь</h2>
+      <div class="grid">
+        <a href="#reality" class="tile">
+          <span class="tile-icon">🔮</span>
+          <b>Моя реальность</b>
+          <small>Опиши жизнь мечты и шаги к ней</small>
+        </a>
+        <a href="#practice" class="tile">
+          <span class="tile-icon">🌙</span>
+          <b>Практика дня</b>
+          <small>Ритуал для состояния изобилия</small>
+        </a>
+        <a href="#techniques" class="tile">
+          <span class="tile-icon">📖</span>
+          <b>Техники</b>
+          <small>Сильные способы манифестации</small>
+        </a>
+        <a href="#money" class="tile">
+          <span class="tile-icon">💸</span>
+          <b>Деньги</b>
+          <small>Ресурсы на мои хотелки и нужды</small>
+        </a>
+      </div>
+
+      <div class="card quote">
+        <p>«Сначала состояние — потом действие. Я действую из изобилия, а не из нехватки».</p>
+      </div>
+    </section>
+
+    <!-- ===================== МОЯ РЕАЛЬНОСТЬ ===================== -->
+    <section class="screen" id="reality">
+      <h2 class="section-title">🔮 Моя реальность</h2>
+      <p class="lead">
+        Выбери сферу и опиши свою жизнь так, будто это уже случилось:
+        в настоящем времени, с деталями и чувствами. Потом обязательно
+        напиши шаги — мечта без действий остаётся мечтой.
+      </p>
+
+      <!-- Фото лучшей версии -->
+             <button type="button" class="btn btn-big btn-enter" data-immersion-open>Войти в мою реальность ✦</button>
+      <div class="card best-me">
+        <h3>✨ Лучшая версия меня</h3>
+        <p class="hint">Загрузи фото, на котором ты — такая, какой хочешь быть. Фото останется только на твоём устройстве.</p>
+        <div class="photo-frame">
+          <img id="best-photo-preview" alt="" hidden>
+          <span class="photo-placeholder" id="best-photo-placeholder">♡</span>
+        </div>
+        <label class="btn btn-ghost" for="best-photo">Выбрать фото</label>
+        <input type="file" id="best-photo" accept="image/*" hidden>
+        <label class="field-label" for="best-me-text">Какая я в лучшей версии (внешность, энергия, походка, взгляд)</label>
+        <div class="field">
+          <textarea id="best-me-text" data-save="best-me-text" rows="3" placeholder="Я выгляжу… я чувствую себя…"></textarea>
+          <button type="button" class="mic" data-mic="best-me-text" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </div>
+
+      <!-- Сфера: деньги -->
+      <details class="sphere card" open>
+        <summary><span>💰</span> Деньги</summary>
+        <label class="field-label" for="r-money">Моя реальность в сфере «Деньги»</label>
+        <div class="field">
+          <textarea id="r-money" data-save="reality-money" rows="5" placeholder="У меня всегда есть деньги на мои желания и потребности. Я…"></textarea>
+          <button type="button" class="mic" data-mic="r-money" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-money-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-money-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-money-3" placeholder="Шаг 3">
+      </details>
+
+      <!-- Сфера: карьера -->
+      <details class="sphere card">
+        <summary><span>💼</span> Карьера</summary>
+        <label class="field-label" for="r-career">Моя реальность в сфере «Карьера»</label>
+        <div class="field">
+          <textarea id="r-career" data-save="reality-career" rows="5" placeholder="Я занимаюсь любимым делом, и оно приносит мне…"></textarea>
+          <button type="button" class="mic" data-mic="r-career" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-career-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-career-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-career-3" placeholder="Шаг 3">
+      </details>
+
+      <!-- Сфера: путешествия -->
+      <details class="sphere card">
+        <summary><span>✈️</span> Путешествия</summary>
+        <label class="field-label" for="r-travel">Моя реальность в сфере «Путешествия»</label>
+        <div class="field">
+          <textarea id="r-travel" data-save="reality-travel" rows="5" placeholder="Я просыпаюсь в… Я вижу… Я чувствую…"></textarea>
+          <button type="button" class="mic" data-mic="r-travel" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-travel-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-travel-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-travel-3" placeholder="Шаг 3">
+      </details>
+
+      <!-- Сфера: спорт -->
+      <details class="sphere card">
+        <summary><span>🏆</span> Спорт</summary>
+        <label class="field-label" for="r-sport">Моя реальность в сфере «Спорт»</label>
+        <div class="field">
+          <textarea id="r-sport" data-save="reality-sport" rows="5" placeholder="Моё тело сильное, лёгкое, я двигаюсь с удовольствием…"></textarea>
+          <button type="button" class="mic" data-mic="r-sport" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-sport-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-sport-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-sport-3" placeholder="Шаг 3">
+      </details>
+
+      <!-- Сфера: имущество -->
+      <details class="sphere card">
+        <summary><span>🏡</span> Собственное имущество</summary>
+        <label class="field-label" for="r-property">Моя реальность в сфере «Имущество»</label>
+        <div class="field">
+          <textarea id="r-property" data-save="reality-property" rows="5" placeholder="Мой дом… моя машина… мои вещи… Я захожу и чувствую…"></textarea>
+          <button type="button" class="mic" data-mic="r-property" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-property-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-property-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-property-3" placeholder="Шаг 3">
+      </details>
+    </section>
+          <!-- Доска желаний -->
+      <div class="card board-card">
+        <h3>🌸 Доска желаний</h3>
+        <p class="hint">Добавляй картинки своей жизни и подписывай их в настоящем времени: «Я живу в…», «Я езжу на…».</p>
+        <label class="btn btn-ghost" for="board-input">+ Добавить картинки</label>
+        <input type="file" id="board-input" accept="image/*" multiple hidden>
+        <div class="board" id="board"></div>
+      </div>
+
+    <!-- ===================== ПРАКТИКА ДНЯ ===================== -->
+    <section class="screen" id="practice">
+      <h2 class="section-title">🌙 Практика дня</h2>
+      <p class="lead">Пять коротких шагов. Отмечай их — и входи в состояние, из которого легко действовать.</p>
+      <p class="progress" id="practice-progress"></p>
+      <div class="card steps">
+        <label class="step">
+          <input type="checkbox" data-save="practice-1">
+          <span class="check"></span>
+          <span class="step-text"><b>1. Подышать и заземлиться</b><small>Три медленных вдоха и выдоха. Почувствуй, что ты здесь и сейчас.</small></span>
+        </label>
+        <label class="step">
+          <input type="checkbox" data-save="practice-2">
+          <span class="check"></span>
+          <span class="step-text"><b>2. Перечитать свою реальность</b><small>Открой «Мою реальность» и прочитай хотя бы одну сферу, представляя детали.</small></span>
+        </label>
+        <label class="step">
+          <input type="checkbox" data-save="practice-3">
+          <span class="check"></span>
+          <span class="step-text"><b>3. Войти в состояние</b><small>Закрой глаза на минуту. Как ты себя чувствуешь, когда это уже твоё? Побудь в этом.</small></span>
+        </label>
+        <label class="step">
+          <input type="checkbox" data-save="practice-4">
+          <span class="check"></span>
+          <span class="step-text"><b>4. Сказать «Я есть»</b><small>Произнеси вслух: «Я хозяйка своей жизни. Я способна изменить свою реальность».</small></span>
+        </label>
+        <label class="step">
+          <input type="checkbox" data-save="practice-5">
+          <span class="check"></span>
+          <span class="step-text"><b>5. Сделать один шаг</b><small>Выбери один шаг из своего списка и сделай его сегодня.</small></span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>🙏 Три благодарности</h3>
+        <p class="hint">За что ты благодарна сегодня? Можно говорить голосом.</p>
+        <div class="field">
+          <textarea id="gratitude" data-save="gratitude-today" rows="4" placeholder="Я благодарна за…"></textarea>
+          <button type="button" class="mic" data-mic="gratitude" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎯 Мой шаг на сегодня</h3>
+        <p class="hint">Что конкретно ты сделаешь сегодня, чтобы стать ближе к своей реальности?</p>
+        <div class="field">
+          <textarea id="today-step" data-save="today-step" rows="3" placeholder="Сегодня я…"></textarea>
+          <button type="button" class="mic" data-mic="today-step" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ТЕХНИКИ ===================== -->
+    <section class="screen" id="techniques">
+      <h2 class="section-title">📖 Техники</h2>
+      <p class="lead">Начнём с основных. Остальные будем добавлять. Выбери одну технику и практикуй её несколько дней подряд.</p>
+
+      <details class="tech card">
+        <summary>✨ Аффирмации</summary>
+        <p>Короткие утверждения в настоящем времени и от первого лица: «Я…», «У меня…». Говори их вслух или про себя, чувствуя смысл, а не просто повторяя слова.</p>
+        <p class="tip">Как делать: выбери 3 фразы, повторяй утром и вечером по 2–3 минуты.</p>
+      </details>
+
+      <details class="tech card">
+        <summary>🙏 Благодарность</summary>
+        <p>Ты замечаешь то, что уже есть, и переключаешь внимание с нехватки на изобилие. Это самый простой вход в нужное состояние.</p>
+        <p class="tip">Как делать: каждый день записывай три вещи, за которые благодарна, и почувствуй тепло от них.</p>
+      </details>
+
+      <details class="tech card">
+        <summary>📝 Скриптинг</summary>
+        <p>Ты пишешь о своей жизни как о свершившейся: «Сегодня утром я проснулась в…». Чем больше деталей и чувств, тем живее картинка.</p>
+        <p class="tip">Как делать: 10 минут письма (или голосом) по одной сфере из «Моей реальности».</p>
+      </details>
+
+      <details class="tech card">
+        <summary>🎬 Визуализация</summary>
+        <p>Ты представляешь сцену из желаемой жизни от первого лица: что видишь, слышишь, чувствуешь, чего касаешься. Это как кино, где ты главная героиня.</p>
+        <p class="tip">Как делать: 5 минут с закрытыми глазами, лучше перед сном или после пробуждения.</p>
+      </details>
+
+      <details class="tech card">
+        <summary>🔢 Метод 3-6-9</summary>
+        <p>Одно желание записывается как утверждение три раза утром, шесть раз днём и девять раз вечером. Ритм помогает удерживать фокус.</p>
+        <p class="tip">Как делать: выбери одну фразу и держи её 21–33 дня, чтобы почувствовать эффект привычки.</p>
+                <label class="field-label" for="t369-phrase">Моя фраза</label>
+        <div class="field">
+          <textarea id="t369-phrase" data-save="t369-phrase" rows="2" placeholder="Я…"></textarea>
+          <button type="button" class="mic" data-mic="t369-phrase" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <div class="t369">
+          <label><input type="checkbox" data-save="t369-morning"> Утро ×3</label>
+          <label><input type="checkbox" data-save="t369-day"> День ×6</label>
+          <label><input type="checkbox" data-save="t369-evening"> Вечер ×9</label>
+        </div>
+        <p class="hint" id="t369-days"></p>
+      </details>
+
+      <details class="tech card">
+        <summary>🌠 «Чувство исполненного желания»</summary>
+        <p>Идея Невилла Годдарда: ты не просишь желаемое, а входишь в чувство, как будто оно уже твоё. Ты представляешь короткую сцену, которая подтверждает исполнение, и засыпаешь в этом чувстве.</p>
+        <p class="tip">Как делать: придумай одну сцену (например, звонок с хорошей новостью) и прокручивай её перед сном.</p>
+      </details>
+
+      <details class="tech card">
+        <summary>🌸 Доска желаний</summary>
+        <p>Ты собираешь картинки, которые отражают твою жизнь, и смотришь на них регулярно. В приложении мы позже добавим создание доски прямо здесь.</p>
+        <p class="tip">Как делать: подписывай каждую картинку в настоящем времени: «Я живу в…», «Я езжу на…».</p>
+      </details>
+    </section>
+
+    <!-- ===================== ДЕНЬГИ ===================== -->
+    <section class="screen" id="money">
+      <h2 class="section-title">💸 Деньги</h2>
+      <p class="lead">Состояние, из которого ты не боишься, что деньги закончатся, и спокойно принимаешь решения.</p>
+
+      <div class="card glow">
+        <h3>👑 Мои денежные аффирмации</h3>
+        <ul class="affirm">
+          <li>У меня всегда есть деньги на мои желания и потребности.</li>
+          <li>Я позволяю себе спонтанные покупки и действия, потому что у меня достаточно ресурсов.</li>
+          <li>Я финансово независима. Мне не нужно переживать, что деньги закончатся.</li>
+          <li>Денежный поток в моей жизни неограничен, и он растёт.</li>
+          <li>Когда у меня появляется желание, я могу его исполнить.</li>
+        </ul>
+        <p class="hint">Выбери свои три фразы и повторяй утром и вечером. Можешь переписать их своими словами.</p>
+      </div>
+
+      <div class="card">
+        <h3>🛍 Моё спонтанное желание</h3>
+        <p class="hint">Что бы ты купила или сделала прямо сейчас, если бы деньги не были вопросом? Представь, как ты себе это позволяешь.</p>
+        <div class="field">
+          <textarea id="money-wish" data-save="money-wish" rows="3" placeholder="Я позволяю себе…"></textarea>
+          <button type="button" class="mic" data-mic="money-wish" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </div>
+
+      <details class="tech card" open>
+        <summary>💫 Денежный день (скриптинг)</summary>
+        <p>Опиши обычный день, в котором у тебя много денег: как ты просыпаешься, что покупаешь, как себя чувствуешь, когда платишь. Пиши спокойно и с удовольствием.</p>
+      </details>
+
+      <details class="tech card">
+        <summary>🪙 Благодарность за деньги</summary>
+        <p>Каждый раз, когда ты платишь или получаешь деньги, мысленно говори «спасибо». Так ты учишь себя воспринимать деньги как друга, а не как угрозу.</p>
+      </details>
+
+      <details class="tech card">
+        <summary>🚀 Одно денежное действие в день</summary>
+        <p>Состояние изобилия работает вместе с действиями: отложить сумму, изучить навык, предложить свои услуги, составить бюджет. Запиши шаг в «Моей реальности», сфера «Деньги».</p>
+        <a href="#reality" class="btn btn-ghost">Перейти к шагам</a>
+      </details>
+    </section>
+
+    <!-- ===================== МОЙ СТИЛЬ ===================== -->
+    <section class="screen" id="style">
+      <h2 class="section-title">🎀 Мой стиль</h2>
+      <p class="lead">Сделай приложение своим. Выбери тему, и цвета поменяются сразу.</p>
+
+      <div class="card themes">
+        <label for="t-diva" class="theme-card theme-diva">
+          <span class="swatch"></span>
+          <b>Дива</b>
+          <small>розовый глянец и фиолетовое волшебство</small>
+        </label>
+        <label for="t-gothic" class="theme-card theme-gothic">
+          <span class="swatch"></span>
+          <b>Готик-кукла</b>
+          <small>вино, ночь и немного розового блеска</small>
+        </label>
+        <label for="t-fairy" class="theme-card theme-fairy">
+          <span class="swatch"></span>
+          <b>Волшебная фея</b>
+          <small>бирюза, фиолет и лёгкое сияние</small>
+        </label>
+      </div>
+            <div class="card">
+        <h3>⏰ Напоминание о практике</h3>
+        <p class="hint">Если ты откроешь приложение после этого времени, а практика ещё не пройдена, я мягко напомню. Уведомления в фоне появятся позже, вместе с сервером.</p>
+        <input type="time" id="remind-time" data-save="remind-time" value="09:00">
+        <label class="toggle"><input type="checkbox" id="remind-on" data-save="remind-on"> Напоминать</label>
+      </div>
+            <div class="card">
+        <h3>💾 Мои данные</h3>
+        <p class="hint">Все записи хранятся только на этом устройстве. Сохрани копию, чтобы перенести их на другой телефон или компьютер.</p>
+        <button type="button" class="btn" id="backup-save">Сохранить копию</button>
+        <label class="btn btn-ghost" for="backup-load">Загрузить копию</label>
+        <input type="file" id="backup-load" accept="application/json" hidden>
+      </div>
+
+      <div class="card">
+        <h3>🔒 О приложении</h3>
+        <p class="hint">«Я есть» не собирает и не отправляет твои записи, фото и доску желаний: всё остаётся в твоём браузере. Приложение помогает настроиться и действовать, но не заменяет врача, юриста или финансового консультанта и не гарантирует результатов.</p>
+      </div> 
+            <div class="card">
+        <h3>🔤 Шрифт заголовков</h3>
+        <div class="font-row">
+          <button type="button" class="btn btn-ghost" data-font="Pacifico">Pacifico</button>
+          <button type="button" class="btn btn-ghost" data-font="Marck Script">Marck Script</button>
+          <button type="button" class="btn btn-ghost" data-font="Comfortaa">Comfortaa</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="anim-toggle" data-save="setting-anim" checked> Блёстки и анимации</label>
+        <label class="toggle"><input type="checkbox" id="tap-toggle" data-save="setting-tap" checked> Сердечки при касании</label>
+      </div>
+
+      <div class="card">
+        <h3>🎨 Моя палитра</h3>
+              <div class="card">
+        <h3>🖌 Свои цвета</h3>
+        <p class="hint">Выбери главный и второй цвета. Они применятся ко всему приложению.</p>
+        <div class="color-row">
+          <label>Главный <input type="color" id="color-accent" value="#F45AA5"></label>
+          <label>Второй <input type="color" id="color-accent2" value="#65D6CE"></label>
+        </div>
+        <button type="button" class="btn btn-ghost" id="color-reset">Вернуть цвета темы</button>
+      </div>
+        <div class="palette">
+          <span style="--c:#8B174A"><i></i>Gothic Burgundy</span>
+          <span style="--c:#F45AA5"><i></i>Diva Pink</span>
+          <span style="--c:#7137A8"><i></i>Mystic Violet</span>
+          <span style="--c:#171522"><i></i>Midnight Black</span>
+          <span style="--c:#65D6CE"><i></i>Fairy Turquoise</span>
+        </div>
+       
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Нижнее меню -->
+  <nav class="bottom-nav" aria-label="Главное меню">
+    <a href="#home"       data-nav="home"><span>🏠</span>Главная</a>
+    <a href="#reality"    data-nav="reality"><span>🔮</span>Реальность</a>
+    <a href="#practice"   data-nav="practice"><span>🌙</span>Практика</a>
+    <a href="#techniques" data-nav="techniques"><span>📖</span>Техники</a>
+    <a href="#money"      data-nav="money"><span>💸</span>Деньги</a>
+    <a href="#style"      data-nav="style"><span>🎀</span>Стиль</a>
+  </nav>
+    <!-- Режим погружения -->
+  <div class="immersion" id="immersion" hidden>
+    <div class="immersion-bg" id="immersion-bg"></div>
+    <button type="button" class="immersion-close" id="immersion-close" aria-label="Закрыть">✕</button>
+    <p class="immersion-sphere" id="immersion-sphere"></p>
+    <p class="immersion-line" id="immersion-line"></p>
+    <p class="immersion-hint">нажми на экран, чтобы идти дальше</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
