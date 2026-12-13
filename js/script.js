@@ -156,3 +156,59 @@ spheres.forEach(function (sphere) {
 
   updateSphere(sphere);
 });
+// ===== Часть 5. Практика дня и дни подряд =====
+const practiceBoxes = document.querySelectorAll('[data-save^="practice-"]');
+const progressEl = document.getElementById('practice-progress');
+const streakEl = document.getElementById('streak');
+
+function dateOffset(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toLocaleDateString('sv-SE'); // формат ГГГГ-ММ-ДД
+}
+
+const today = dateOffset(0);
+
+// новый день — галочки практики сбрасываются
+if (localStorage.getItem('yaest-last-day') !== today) {
+  practiceBoxes.forEach(function (box) {
+    box.checked = false;
+    localStorage.setItem('yaest-' + box.dataset.save, false);
+  });
+  localStorage.setItem('yaest-last-day', today);
+}
+
+function showStreak() {
+  const day = localStorage.getItem('yaest-streak-day');
+  let streak = Number(localStorage.getItem('yaest-streak') || 0);
+
+  if (day !== today && day !== dateOffset(-1)) streak = 0;
+
+  streakEl.textContent = streak > 0
+    ? '🔥 Дней практики подряд: ' + streak
+    : 'Начни свой первый день практики ✦';
+}
+
+function updatePractice() {
+  let done = 0;
+  practiceBoxes.forEach(function (box) {
+    if (box.checked) done++;
+  });
+
+  progressEl.textContent = 'Выполнено ' + done + ' из ' + practiceBoxes.length;
+
+  if (done === practiceBoxes.length && localStorage.getItem('yaest-streak-day') !== today) {
+    let streak = Number(localStorage.getItem('yaest-streak') || 0);
+    streak = localStorage.getItem('yaest-streak-day') === dateOffset(-1) ? streak + 1 : 1;
+    localStorage.setItem('yaest-streak', streak);
+    localStorage.setItem('yaest-streak-day', today);
+  }
+
+  showStreak();
+}
+
+practiceBoxes.forEach(function (box) {
+  box.addEventListener('change', updatePractice);
+});
+
+updatePractice();

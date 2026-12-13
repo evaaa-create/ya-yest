@@ -541,3 +541,6 @@ body:has(#style:target)      .bottom-nav a[data-nav="style"] {
 .sphere.incomplete .sphere-status { background: #ffb454; color: var(--black); }
 
 .sphere > summary::after { margin-left: 10px; }
+/* ---------- Прогресс и дни подряд ---------- */
+.streak { color: var(--accent-2); font-weight: 700; margin-bottom: 14px; }
+.progress { color: var(--accent-2); font-weight: 700; margin-bottom: 12px; }
