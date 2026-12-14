@@ -70,6 +70,16 @@
           <b>Техники</b>
           <small>Сильные способы манифестации</small>
         </a>
+           <a href="#visual" class="tile">
+          <span class="tile-icon">🎬</span>
+          <b>Живая визуализация</b>
+          <small>Анимированная сцена твоей жизни</small>
+        </a>
+        <a href="#romantic" class="tile">
+          <span class="tile-icon">🌹</span>
+          <b>Романтизация</b>
+          <small>Красота в обычных днях и музыка</small>
+        </a>
         <a href="#money" class="tile">
           <span class="tile-icon">💸</span>
           <b>Деньги</b>
@@ -363,6 +373,26 @@
           <b>Волшебная фея</b>
           <small>бирюза, фиолет и лёгкое сияние</small>
         </label>
+         <label for="t-doll" class="theme-card theme-doll">
+          <span class="swatch"></span>
+          <b>Кукольный поп</b>
+          <small>ярко-розовый, пудровый и сиреневый</small>
+        </label>
+        <label for="t-neon" class="theme-card theme-neon">
+          <span class="swatch"></span>
+          <b>Неоновая готика</b>
+          <small>чёрный, орхидея и кислотный лайм</small>
+        </label>
+        <label for="t-rainbow" class="theme-card theme-rainbow">
+          <span class="swatch"></span>
+          <b>Радужные феи</b>
+          <small>индиго, золото и звёздная пыль</small>
+        </label>
+        <label for="t-candy" class="theme-card theme-candy">
+          <span class="swatch"></span>
+          <b>Леденцовый Y2K</b>
+          <small>вишня, небесно-голубой и блеск</small>
+        </label>
       </div>
             <div class="card">
         <h3>⏰ Напоминание о практике</h3>
@@ -383,6 +413,15 @@
         <p class="hint">«Я есть» не собирает и не отправляет твои записи, фото и доску желаний: всё остаётся в твоём браузере. Приложение помогает настроиться и действовать, но не заменяет врача, юриста или финансового консультанта и не гарантирует результатов.</p>
       </div> 
             <div class="card">
+        <h3>🌈 Быстрые цвета</h3>
+        <p class="hint">Выбери, что красить, и нажми на цвет.</p>
+        <div class="chips">
+          <button type="button" class="chip active" data-paint="main">Главный</button>
+          <button type="button" class="chip" data-paint="second">Второй</button>
+        </div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+            <div class="card">
         <h3>🔤 Шрифт заголовков</h3>
         <div class="font-row">
           <button type="button" class="btn btn-ghost" data-font="Pacifico">Pacifico</button>
@@ -401,6 +440,10 @@
         <div class="color-row">
           <label>Главный <input type="color" id="color-accent" value="#F45AA5"></label>
           <label>Второй <input type="color" id="color-accent2" value="#65D6CE"></label>
+          <input type="radio" name="theme" id="t-doll" class="theme-radio">
+         <input type="radio" name="theme" id="t-neon" class="theme-radio">
+         <input type="radio" name="theme" id="t-rainbow" class="theme-radio">
+       <input type="radio" name="theme" id="t-candy" class="theme-radio">
         </div>
         <button type="button" class="btn btn-ghost" id="color-reset">Вернуть цвета темы</button>
       </div>
@@ -415,6 +458,90 @@
       </div>
     </section>
 
+        <!-- ===================== ЖИВАЯ ВИЗУАЛИЗАЦИЯ ===================== -->
+    <section class="screen" id="visual">
+      <h2 class="section-title">🎬 Живая визуализация</h2>
+      <p class="lead">Выбери сферу и время. Я проведу тебя по шагам: дыхание, картинка, звуки, ощущения и твои слова из «Моей реальности». Вокруг будет жить анимированная сцена.</p>
+
+      <div class="card glow">
+        <h3>Сцена</h3>
+        <div class="chips" id="viz-scenes">
+          <button type="button" class="chip active" data-scene="money">💰 Деньги</button>
+          <button type="button" class="chip" data-scene="career">💼 Карьера</button>
+          <button type="button" class="chip" data-scene="travel">✈️ Путешествия</button>
+          <button type="button" class="chip" data-scene="sport">🏆 Спорт</button>
+          <button type="button" class="chip" data-scene="property">🏡 Имущество</button>
+        </div>
+
+        <h3>Длительность</h3>
+        <div class="chips" id="viz-durations">
+          <button type="button" class="chip" data-minutes="3">3 мин</button>
+          <button type="button" class="chip active" data-minutes="5">5 мин</button>
+          <button type="button" class="chip" data-minutes="10">10 мин</button>
+        </div>
+
+        <button type="button" class="btn btn-big" id="viz-start">Начать визуализацию ✦</button>
+        <p class="hint" id="viz-count"></p>
+      </div>
+
+      <div class="card">
+        <h3>Как получить максимум</h3>
+        <p class="hint">Заранее опиши сферу на экране «Реальность»: твои фразы появятся в центре визуализации. Надень наушники, можешь включить музыку с экрана «Романтика». Старайся не просто смотреть, а чувствовать: тепло, лёгкость, спокойствие.</p>
+      </div>
+    </section>
+
+        <!-- ===================== РОМАНТИЗАЦИЯ ===================== -->
+    <section class="screen" id="romantic">
+      <h2 class="section-title">🌹 Романтизация жизни</h2>
+      <p class="lead">Романтизация — это умение замечать красоту в обычных моментах и делать повседневность особенной. Когда ты живёшь красиво уже сейчас, состояние изобилия становится привычным.</p>
+
+      <div class="card glow">
+        <h3>✨ Идея на сегодня</h3>
+        <p class="idea-text" id="idea-text">Нажми на кнопку, и я подкину идею.</p>
+        <button type="button" class="btn" id="idea-btn">Подкинь идею ✨</button>
+      </div>
+
+      <div class="card">
+        <h3>🌷 Мой красивый момент дня</h3>
+        <p class="hint">Что сегодня было красивым, вкусным или тёплым?</p>
+        <div class="field">
+          <textarea id="beauty-today" data-save="beauty-today" rows="3" placeholder="Сегодня красивым было…"></textarea>
+          <button type="button" class="mic" data-mic="beauty-today" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎀 Мой список радостей</h3>
+        <p class="hint">Маленькие вещи, которые делают меня счастливой. Возвращайся сюда, когда хочется тепла.</p>
+        <div class="field">
+          <textarea id="joy-list" data-save="joy-list" rows="4" placeholder="Свежие цветы, тёплый плед, любимая песня…"></textarea>
+          <button type="button" class="mic" data-mic="joy-list" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">🎧 Музыка</h2>
+      <p class="lead">Нажми на сервис, и откроется поиск по этой теме. Ниже можно сохранить свои плейлисты.</p>
+
+      <div class="card">
+        <h3>🔮 Для манифестации</h3>
+        <div id="playlists-manif"></div>
+      </div>
+
+      <div class="card">
+        <h3>🌹 Для романтизации</h3>
+        <div id="playlists-romance"></div>
+      </div>
+
+      <div class="card">
+        <h3>💿 Мои плейлисты</h3>
+        <p class="hint">Вставь ссылку на свой плейлист и дай ему название.</p>
+        <input type="text" id="pl-name" placeholder="Название, например «Утро королевы»">
+        <input type="url" id="pl-url" placeholder="https://…">
+        <button type="button" class="btn" id="pl-add">Добавить</button>
+        <div id="my-playlists"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Нижнее меню -->
@@ -422,6 +549,8 @@
     <a href="#home"       data-nav="home"><span>🏠</span>Главная</a>
     <a href="#reality"    data-nav="reality"><span>🔮</span>Реальность</a>
     <a href="#practice"   data-nav="practice"><span>🌙</span>Практика</a>
+    <a href="#visual"     data-nav="visual"><span>🎬</span>Визуал</a>
+    <a href="#romantic"   data-nav="romantic"><span>🌹</span>Романтика</a>
     <a href="#techniques" data-nav="techniques"><span>📖</span>Техники</a>
     <a href="#money"      data-nav="money"><span>💸</span>Деньги</a>
     <a href="#style"      data-nav="style"><span>🎀</span>Стиль</a>
@@ -434,6 +563,16 @@
     <p class="immersion-line" id="immersion-line"></p>
     <p class="immersion-hint">нажми на экран, чтобы идти дальше</p>
   </div>
+    <!-- Живая визуализация -->
+  <div class="viz" id="viz" hidden>
+    <canvas id="viz-canvas"></canvas>
+    <button type="button" class="immersion-close" id="viz-close" aria-label="Закрыть">✕</button>
+    <div class="orb" aria-hidden="true"></div>
+    <p class="viz-step" id="viz-step"></p>
+    <p class="viz-text" id="viz-text"></p>
+    <div class="viz-progress"><i id="viz-bar"></i></div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

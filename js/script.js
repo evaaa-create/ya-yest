@@ -25,15 +25,43 @@ fields.forEach(function (field) {
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const micButtons = document.querySelectorAll('[data-mic]');
 
+// короткое сообщение внизу экрана
+function showToast(message) {
+  let toast = document.getElementById('toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(function () {
+    toast.classList.remove('visible');
+  }, 5000);
+}
+
+const micErrors = {
+  'not-allowed': 'Нет доступа к микрофону. Нажми на значок рядом с адресом сайта, открой «Разрешения» и разреши микрофон.',
+  'service-not-allowed': 'Браузер не разрешает голосовой ввод. Открой сайт в Chrome и проверь, что работает голосовой ввод Google.',
+  'audio-capture': 'Микрофон не найден или занят другим приложением.',
+  'network': 'Для распознавания речи нужен интернет.',
+  'language-not-supported': 'Русский язык не поддерживается для голосового ввода на этом устройстве.'
+};
+
 if (!SpeechRecognition) {
   micButtons.forEach(function (btn) {
-    btn.style.display = 'none';
+    btn.addEventListener('click', function () {
+      showToast('Этот браузер не умеет распознавать речь. Открой приложение в Chrome.');
+    });
   });
 } else {
   micButtons.forEach(function (btn) {
     let recognition = null;
 
     btn.addEventListener('click', function () {
+      // второй клик во время записи — остановить
       if (recognition) {
         recognition.stop();
         return;
@@ -42,25 +70,23 @@ if (!SpeechRecognition) {
       const target = document.getElementById(btn.dataset.mic);
       recognition = new SpeechRecognition();
       recognition.lang = 'ru-RU';
-      recognition.continuous = true;
+      recognition.continuous = false;
       recognition.interimResults = false;
 
       recognition.onresult = function (event) {
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          if (event.results[i].isFinal) {
-            const text = event.results[i][0].transcript.trim();
-            target.value = target.value ? target.value + ' ' + text : text;
-            target.dispatchEvent(new Event('input'));
-          }
+        const text = event.results[0][0].transcript.trim();
+        if (text) {
+          target.value = target.value ? target.value + ' ' + text : text;
+          target.dispatchEvent(new Event('input'));
         }
       };
 
       recognition.onerror = function (event) {
-        if (event.error === 'not-allowed') {
-          alert('Разреши доступ к микрофону в браузере, чтобы говорить вместо печати.');
+        if (event.error === 'no-speech') {
+          showToast('Я ничего не услышала. Нажми на 🎤 и говори сразу.');
+        } else if (event.error !== 'aborted') {
+          showToast(micErrors[event.error] || 'Ошибка голосового ввода: ' + event.error);
         }
-        btn.classList.remove('listening');
-        recognition = null;
       };
 
       recognition.onend = function () {
@@ -69,7 +95,13 @@ if (!SpeechRecognition) {
       };
 
       btn.classList.add('listening');
-      recognition.start();
+      try {
+        recognition.start();
+      } catch (error) {
+        btn.classList.remove('listening');
+        recognition = null;
+        showToast('Не удалось включить микрофон. Попробуй ещё раз.');
+      }
     });
   });
 }
@@ -593,5 +625,424 @@ document.addEventListener('pointerdown', function (event) {
 });
 // ===== Часть 10. Установка как приложение (PWA) =====
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
+   navigator.serviceWorker.register('sw.js').catch(function () {});
 }
+// ===== Часть 13. Живая визуализация =====
+const vizEl = document.getElementById('viz');
+const vizCanvas = document.getElementById('viz-canvas');
+const vizCtx = vizCanvas.getContext('2d');
+const vizStepEl = document.getElementById('viz-step');
+const vizTextEl = document.getElementById('viz-text');
+const vizBar = document.getElementById('viz-bar');
+const vizCountEl = document.getElementById('viz-count');
+
+const scenes = {
+  money:    { symbols: ['💰', '🪙', '💎', '✦'], vx: 0,   vy: 1.2 },
+  career:   { symbols: ['👑', '★', '✦', '💼'],  vx: 0,   vy: -1 },
+  travel:   { symbols: ['✈️', '☁️', '🌴', '✦'], vx: 1.2, vy: 0 },
+  sport:    { symbols: ['⚡', '🔥', '✦', '💪'], vx: 0,   vy: -1.6 },
+  property: { symbols: ['🏡', '🔑', '🌙', '✦'], vx: 0,   vy: -0.6 }
+};
+
+const vizPhases = [
+  { share: 0.15, title: 'Подыши', text: 'Сделай медленный вдох… и выдох. Ты в безопасности. Ты здесь и сейчас.' },
+  { share: 0.25, title: 'Увидь', text: 'Представь, что ты уже живёшь в своей реальности. Что ты видишь вокруг? Какие цвета, какой свет?' },
+  { share: 0.25, title: 'Почувствуй', text: 'Какие звуки вокруг тебя? Что чувствует тело: тепло, лёгкость, спокойствие? Побудь в этом.' },
+  { share: 0.25, title: 'Твоя реальность', text: null },
+  { share: 0.10, title: 'Я есть', text: 'Я есть. Я хозяйка своей жизни. Всё это уже моё.' }
+];
+
+const vizFallbackLines = [
+  'Что ты делаешь прямо сейчас в своей реальности?',
+  'Кто рядом с тобой и что ты чувствуешь?',
+  'Как ты двигаешься и говоришь, когда всё это уже есть?'
+];
+
+let vizScene = 'money';
+let vizMinutes = 5;
+let vizRunning = false;
+let vizFinished = false;
+let vizStart = 0;
+let vizDuration = 0;
+let vizParticles = [];
+let vizLines = [];
+let vizShownKey = '';
+
+function splitSentences(text) {
+  return text.split(/(?<=[.!?…])\s+|\n+/).map(function (s) {
+    return s.trim();
+  }).filter(function (s) {
+    return s !== '';
+  });
+}
+
+function showVizCount() {
+  const count = Number(localStorage.getItem('yaest-viz-count') || 0);
+  vizCountEl.textContent = count > 0 ? 'Визуализаций пройдено: ' + count + ' ✦' : '';
+}
+showVizCount();
+
+// выбор сцены и времени
+document.querySelectorAll('[data-scene]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    vizScene = btn.dataset.scene;
+    document.querySelectorAll('[data-scene]').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+  });
+});
+
+document.querySelectorAll('[data-minutes]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    vizMinutes = Number(btn.dataset.minutes);
+    document.querySelectorAll('[data-minutes]').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+  });
+});
+
+function createParticle(initial) {
+  const scene = scenes[vizScene];
+  const speed = 0.6 + Math.random() * 0.8;
+  const p = {
+    symbol: scene.symbols[Math.floor(Math.random() * scene.symbols.length)],
+    size: 16 + Math.random() * 26,
+    alpha: 0.35 + Math.random() * 0.55,
+    vx: scene.vx * speed,
+    vy: scene.vy * speed,
+    phase: Math.random() * 6.28,
+    x: Math.random() * vizCanvas.width,
+    y: Math.random() * vizCanvas.height
+  };
+
+  if (!initial) {
+    if (scene.vy > 0) p.y = -40;
+    else if (scene.vy < 0) p.y = vizCanvas.height + 40;
+    else if (scene.vx > 0) p.x = -40;
+  }
+  return p;
+}
+
+function drawParticles(time) {
+  vizCtx.clearRect(0, 0, vizCanvas.width, vizCanvas.height);
+  vizCtx.fillStyle = '#ffffff';
+
+  vizParticles.forEach(function (p, i) {
+    p.x += p.vx + Math.sin(time / 900 + p.phase) * 0.5;
+    p.y += p.vy;
+
+    if (p.x < -60 || p.x > vizCanvas.width + 60 || p.y < -60 || p.y > vizCanvas.height + 60) {
+      vizParticles[i] = createParticle(false);
+    }
+
+    vizCtx.globalAlpha = p.alpha;
+    vizCtx.font = p.size + 'px serif';
+    vizCtx.fillText(p.symbol, p.x, p.y);
+  });
+
+  vizCtx.globalAlpha = 1;
+}
+
+function updateVizPhase(progress) {
+  let start = 0;
+
+  for (let i = 0; i < vizPhases.length; i++) {
+    const phase = vizPhases[i];
+    const end = start + phase.share;
+
+    if (progress < end || i === vizPhases.length - 1) {
+      let text = phase.text;
+      let key = String(i);
+
+      if (text === null) {
+        const part = Math.min(0.999, (progress - start) / phase.share);
+        const index = Math.floor(part * vizLines.length);
+        text = vizLines[index];
+        key = i + '-' + index;
+      }
+
+      if (key !== vizShownKey) {
+        vizShownKey = key;
+        vizStepEl.textContent = phase.title;
+        vizTextEl.textContent = text;
+        vizTextEl.classList.remove('show');
+        void vizTextEl.offsetWidth;
+        vizTextEl.classList.add('show');
+      }
+      return;
+    }
+    start = end;
+  }
+}
+
+function vizFrame(now) {
+  if (!vizRunning) return;
+
+  const progress = Math.min(1, (now - vizStart) / vizDuration);
+  vizBar.style.width = progress * 100 + '%';
+  updateVizPhase(progress);
+  drawParticles(now);
+
+  if (progress >= 1 && !vizFinished) {
+    vizFinished = true;
+    const count = Number(localStorage.getItem('yaest-viz-count') || 0) + 1;
+    localStorage.setItem('yaest-viz-count', count);
+    showVizCount();
+  }
+
+  requestAnimationFrame(vizFrame);
+}
+
+function startViz() {
+  vizCanvas.width = window.innerWidth;
+  vizCanvas.height = window.innerHeight;
+
+  const field = document.querySelector('[data-save="reality-' + vizScene + '"]');
+  vizLines = field ? splitSentences(field.value) : [];
+  if (vizLines.length === 0) vizLines = vizFallbackLines;
+
+  const count = document.body.classList.contains('no-anim') ? 0 : 36;
+  vizParticles = [];
+  for (let i = 0; i < count; i++) {
+    vizParticles.push(createParticle(true));
+  }
+
+  vizDuration = vizMinutes * 60 * 1000;
+  vizStart = performance.now();
+  vizShownKey = '';
+  vizFinished = false;
+  vizRunning = true;
+  vizEl.hidden = false;
+  requestAnimationFrame(vizFrame);
+}
+
+function stopViz() {
+  vizRunning = false;
+  vizEl.hidden = true;
+}
+
+document.getElementById('viz-start').addEventListener('click', startViz);
+document.getElementById('viz-close').addEventListener('click', stopViz);
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape' && !vizEl.hidden) stopViz();
+});
+window.addEventListener('resize', function () {
+  if (vizRunning) {
+    vizCanvas.width = window.innerWidth;
+    vizCanvas.height = window.innerHeight;
+  }
+});
+// ===== Часть 14. Романтизация и плейлисты =====
+const ideas = [
+  'Выпей чай или кофе из самой красивой чашки, как будто ты в уютном кафе.',
+  'Включи мягкий свет или свечу и проведи вечер без спешки.',
+  'Надень сегодня то, что тебе по-настоящему нравится, даже если ты никуда не идёшь.',
+  'Сфотографируй одно красивое место на своём пути и подпиши фото.',
+  'Поставь на видное место свежие цветы или красивую ветку.',
+  'Собери плейлист для прогулки так, будто ты героиня фильма.',
+  'Накрой стол красиво даже для обычного ужина.',
+  'Напиши себе письмо из будущего: что у тебя в жизни уже есть.',
+  'Прогуляйся без цели 15 минут и найди три красивые детали.',
+  'Нанеси любимый аромат и скажи себе: «Я есть».',
+  'Устрой себе мини-фотосессию дома в лучшем свете.',
+  'Приготовь любимое блюдо и подай его как в ресторане.',
+  'Выбери одну вещь в комнате и сделай её красивее: убери, поменяй, укрась.',
+  'Посмотри на закат или рассвет и просто побудь там без телефона.',
+  'Устрой себе долгий душ или ванну с музыкой и любимым запахом.',
+  'Посиди в красивом месте с книгой или дневником.',
+  'Скажи себе комплимент в зеркало вслух.',
+  'Запиши одно желание в красивый блокнот и нарисуй рядом звёздочку.',
+  'Съешь десерт медленно, наслаждаясь каждым кусочком.',
+  'Позвони близкому человеку и скажи, за что ты ему благодарна.'
+];
+
+let lastIdea = -1;
+document.getElementById('idea-btn').addEventListener('click', function () {
+  let index;
+  do {
+    index = Math.floor(Math.random() * ideas.length);
+  } while (index === lastIdea);
+  lastIdea = index;
+  document.getElementById('idea-text').textContent = ideas[index];
+});
+
+const services = [
+  { name: 'Spotify', url: function (q) { return 'https://open.spotify.com/search/' + encodeURIComponent(q); } },
+  { name: 'YouTube', url: function (q) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q); } },
+  { name: 'Яндекс Музыка', url: function (q) { return 'https://music.yandex.ru/search?text=' + encodeURIComponent(q); } }
+];
+
+const manifPlaylists = [
+  { title: 'Музыка изобилия 432 Гц', query: '432 Hz abundance manifestation music' },
+  { title: 'Медитация визуализации желаний', query: 'визуализация желаний медитация' },
+  { title: 'Аффирмации на деньги и изобилие', query: 'аффирмации на деньги и изобилие' },
+  { title: 'Частота 528 Гц', query: '528 Hz manifestation' },
+  { title: 'Бинауральные ритмы для фокуса', query: 'binaural beats manifestation' },
+  { title: 'Спокойная музыка для скриптинга', query: 'ambient music for journaling' }
+];
+
+const romancePlaylists = [
+  { title: 'Энергия главной героини', query: 'main character energy playlist' },
+  { title: 'Романтизируй свою жизнь', query: 'romanticize your life playlist' },
+  { title: 'Французское кафе и джаз', query: 'french cafe jazz' },
+  { title: 'Мечтательный поп', query: 'dreamy pop playlist' },
+  { title: 'Поп нулевых (Y2K)', query: '2000s pop hits playlist' },
+  { title: 'Dark academia', query: 'dark academia playlist' },
+  { title: 'Феи и магия (эмбиент)', query: 'fairy fantasy ambient music' }
+];
+
+function renderPlaylists(containerId, items) {
+  const container = document.getElementById(containerId);
+
+  items.forEach(function (item) {
+    const row = document.createElement('div');
+    row.className = 'playlist';
+
+    const title = document.createElement('b');
+    title.textContent = item.title;
+    row.appendChild(title);
+
+    const links = document.createElement('div');
+    links.className = 'playlist-links';
+
+    services.forEach(function (service) {
+      const a = document.createElement('a');
+      a.href = service.url(item.query);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'btn btn-ghost mini';
+      a.textContent = service.name;
+      links.appendChild(a);
+    });
+
+    row.appendChild(links);
+    container.appendChild(row);
+  });
+}
+
+renderPlaylists('playlists-manif', manifPlaylists);
+renderPlaylists('playlists-romance', romancePlaylists);
+
+// --- мои плейлисты ---
+const myPlaylistsEl = document.getElementById('my-playlists');
+let myPlaylists = [];
+try {
+  myPlaylists = JSON.parse(localStorage.getItem('yaest-my-playlists') || '[]');
+} catch (error) {
+  myPlaylists = [];
+}
+
+function isValidUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' || u.protocol === 'http:';
+  } catch (error) {
+    return false;
+  }
+}
+
+function renderMyPlaylists() {
+  myPlaylistsEl.innerHTML = '';
+
+  myPlaylists.forEach(function (item, index) {
+    const row = document.createElement('div');
+    row.className = 'playlist';
+
+    const a = document.createElement('a');
+    a.href = item.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = 'btn mini';
+    a.textContent = '▶ ' + item.name;
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'btn btn-ghost mini';
+    del.textContent = '✕';
+    del.setAttribute('aria-label', 'Удалить плейлист');
+    del.addEventListener('click', function () {
+      myPlaylists.splice(index, 1);
+      localStorage.setItem('yaest-my-playlists', JSON.stringify(myPlaylists));
+      renderMyPlaylists();
+    });
+
+    const links = document.createElement('div');
+    links.className = 'playlist-links';
+    links.append(a, del);
+    row.appendChild(links);
+    myPlaylistsEl.appendChild(row);
+  });
+}
+
+document.getElementById('pl-add').addEventListener('click', function () {
+  const nameInput = document.getElementById('pl-name');
+  const urlInput = document.getElementById('pl-url');
+  const name = nameInput.value.trim();
+  const url = urlInput.value.trim();
+
+  if (!name || !isValidUrl(url)) {
+    alert('Напиши название и вставь ссылку, которая начинается с https://');
+    return;
+  }
+
+  myPlaylists.push({ name: name, url: url });
+  localStorage.setItem('yaest-my-playlists', JSON.stringify(myPlaylists));
+  nameInput.value = '';
+  urlInput.value = '';
+  renderMyPlaylists();
+});
+
+renderMyPlaylists();
+// ===== Часть 15. Быстрые цвета и меню =====
+const quickColors = [
+  { name: 'Diva Pink', value: '#F45AA5' },
+  { name: 'Hot Pink', value: '#FF2E93' },
+  { name: 'Baby Pink', value: '#FFD1E8' },
+  { name: 'Cherry', value: '#D81B60' },
+  { name: 'Burgundy', value: '#8B174A' },
+  { name: 'Orchid', value: '#C026D3' },
+  { name: 'Lilac', value: '#C8A2FF' },
+  { name: 'Violet', value: '#7137A8' },
+  { name: 'Periwinkle', value: '#7C5CFF' },
+  { name: 'Baby Blue', value: '#8FD3FF' },
+  { name: 'Turquoise', value: '#65D6CE' },
+  { name: 'Lime', value: '#B6FF3B' },
+  { name: 'Gold', value: '#FFD166' },
+  { name: 'Silver', value: '#D9D9E3' }
+];
+
+let paintTarget = 'main';
+
+document.querySelectorAll('[data-paint]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    paintTarget = btn.dataset.paint;
+    document.querySelectorAll('[data-paint]').forEach(function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+  });
+});
+
+const swatchesEl = document.getElementById('swatches');
+quickColors.forEach(function (color) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'swatch-btn';
+  btn.style.background = color.value;
+  btn.title = color.name;
+  btn.setAttribute('aria-label', color.name);
+  btn.addEventListener('click', function () {
+    const input = paintTarget === 'main' ? accentInput : accent2Input;
+    input.value = color.value;
+    onColorChange();
+  });
+  swatchesEl.appendChild(btn);
+});
+
+// меню прокручивается к активному пункту
+function scrollNavToActive() {
+  const id = location.hash.slice(1) || 'home';
+  const link = document.querySelector('.bottom-nav a[data-nav="' + id + '"]');
+  if (link) link.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+window.addEventListener('hashchange', scrollNavToActive);
+scrollNavToActive();

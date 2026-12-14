@@ -669,3 +669,140 @@ input[type="time"] {
 .t369 input { width: 20px; height: 20px; accent-color: var(--accent); }
 
 #backup-save { margin-right: 8px; margin-bottom: 8px; }
+/* ---------- Меню с прокруткой ---------- */
+.bottom-nav { overflow-x: auto; justify-content: flex-start; gap: 2px; scrollbar-width: none; }
+.bottom-nav::-webkit-scrollbar { display: none; }
+.bottom-nav a { flex: 0 0 auto; min-width: 66px; }
+
+body:has(#visual:target)   .bottom-nav a[data-nav="visual"],
+body:has(#romantic:target) .bottom-nav a[data-nav="romantic"] {
+  color: #fff;
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  box-shadow: 0 0 14px var(--accent), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+/* ---------- Чипы ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.chip {
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--card-border); background: rgba(255, 255, 255, .07);
+  color: var(--text); font-family: var(--font-body); font-weight: 700; font-size: .85rem;
+}
+.chip.active {
+  color: #fff; border-color: var(--accent);
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  box-shadow: 0 0 12px var(--bg-glow-a);
+}
+
+/* ---------- Живая визуализация ---------- */
+.viz {
+  position: fixed; inset: 0; z-index: 110;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 28px; text-align: center;
+  background:
+    radial-gradient(circle at 50% 35%, var(--bg-glow-a), transparent 60%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+}
+.viz[hidden] { display: none; }
+.viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.viz #viz-close { z-index: 2; }
+
+.orb, .viz-step, .viz-text { position: relative; }
+
+.orb {
+  width: 120px; height: 120px; border-radius: 50%; margin-bottom: 28px;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--accent) 45%, var(--accent-dark));
+  box-shadow: 0 0 40px var(--accent), 0 0 90px var(--bg-glow-a);
+  animation: breathe 8s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(.8); }
+  50%      { transform: scale(1.25); }
+}
+
+.viz-step { color: var(--accent-2); letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; margin-bottom: 12px; }
+.viz-text {
+  font-family: var(--font-title); font-size: 1.5rem; line-height: 1.45;
+  max-width: 560px; min-height: 5em; opacity: 0;
+  text-shadow: 0 0 16px var(--accent);
+}
+.viz-text.show { animation: dreamIn 1.6s ease forwards; }
+
+.viz-progress {
+  position: absolute; left: 24px; right: 24px; bottom: 30px; height: 6px;
+  border-radius: 99px; background: rgba(255, 255, 255, .15); overflow: hidden;
+}
+.viz-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+/* ---------- Романтизация и плейлисты ---------- */
+.idea-text { font-size: 1.05rem; margin: 6px 0 14px; min-height: 3em; }
+
+.playlist { padding: 10px 0; border-bottom: 1px dashed var(--card-border); }
+.playlist:last-child { border-bottom: none; }
+.playlist-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btn.mini { padding: 6px 14px; font-size: .78rem; box-shadow: none; }
+
+input[type="url"] {
+  width: 100%; padding: 12px 14px; margin-bottom: 8px; border-radius: 16px;
+  border: 1.5px solid var(--card-border); background: rgba(23, 21, 34, .55);
+  color: var(--text); font-family: var(--font-body); font-size: .95rem; outline: none;
+}
+/* ---------- Новые темы ---------- */
+body:has(#t-doll:checked) {
+  --bg-1: #2a0f26; --bg-2: #5b1d55;
+  --bg-glow-a: rgba(255, 46, 147, .40); --bg-glow-b: rgba(200, 162, 255, .35);
+  --accent: #FF2E93; --accent-dark: #c4166b; --accent-2: #FFD1E8;
+  --card: rgba(255, 209, 232, .14); --card-border: rgba(255, 160, 210, .55);
+  --text: #fff5fa; --text-soft: #f6cfe3;
+}
+body:has(#t-neon:checked) {
+  --bg-1: #0c0a14; --bg-2: #1b1030;
+  --bg-glow-a: rgba(192, 38, 211, .35); --bg-glow-b: rgba(182, 255, 59, .14);
+  --accent: #C026D3; --accent-dark: #86199a; --accent-2: #B6FF3B;
+  --card: rgba(113, 55, 168, .22); --card-border: rgba(182, 255, 59, .45);
+  --text: #f6fff0; --text-soft: #cfe8b8;
+}
+body:has(#t-rainbow:checked) {
+  --bg-1: #0f1038; --bg-2: #2b1a6b;
+  --bg-glow-a: rgba(124, 92, 255, .42); --bg-glow-b: rgba(255, 209, 102, .20);
+  --accent: #7C5CFF; --accent-dark: #4b32c4; --accent-2: #FFD166;
+  --card: rgba(124, 92, 255, .20); --card-border: rgba(255, 209, 102, .50);
+  --text: #f6f4ff; --text-soft: #cfc9f5;
+}
+body:has(#t-candy:checked) {
+  --bg-1: #1a1030; --bg-2: #3c1747;
+  --bg-glow-a: rgba(255, 77, 109, .38); --bg-glow-b: rgba(143, 211, 255, .28);
+  --accent: #FF4D6D; --accent-dark: #c92848; --accent-2: #8FD3FF;
+  --card: rgba(143, 211, 255, .12); --card-border: rgba(255, 120, 150, .55);
+  --text: #fff4f7; --text-soft: #f1c9d5;
+}
+
+.theme-doll    .swatch { background: linear-gradient(135deg, #FF2E93, #C8A2FF); }
+.theme-neon    .swatch { background: linear-gradient(135deg, #C026D3, #B6FF3B); }
+.theme-rainbow .swatch { background: linear-gradient(135deg, #7C5CFF, #FFD166); }
+.theme-candy   .swatch { background: linear-gradient(135deg, #FF4D6D, #8FD3FF); }
+
+body:has(#t-doll:checked)    .theme-doll,
+body:has(#t-neon:checked)    .theme-neon,
+body:has(#t-rainbow:checked) .theme-rainbow,
+body:has(#t-candy:checked)   .theme-candy {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px var(--bg-glow-a);
+  background: rgba(255, 255, 255, .14);
+}
+
+/* ---------- Быстрые цвета ---------- */
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch-btn {
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 0 10px rgba(0, 0, 0, .35), inset 0 2px 0 rgba(255, 255, 255, .4);
+}
+/* ---------- Сообщения (toast) ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 96px; z-index: 300;
+  transform: translateX(-50%) translateY(20px);
+  max-width: min(92vw, 420px); padding: 12px 18px; border-radius: 16px;
+  background: rgba(23, 21, 34, .96); border: 1.5px solid var(--accent);
+  box-shadow: 0 0 18px var(--bg-glow-a); font-size: .88rem; text-align: center;
+  opacity: 0; pointer-events: none; transition: all .3s;
+}
+.toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
