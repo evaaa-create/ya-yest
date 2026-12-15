@@ -13,6 +13,21 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <script>
+    // Показывает ошибку на экране, чтобы её можно было сфотографировать (нажми на красную полосу, чтобы закрыть)
+    window.addEventListener('error', function (e) {
+      var box = document.getElementById('error-box');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'error-box';
+        box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#b00020;color:#fff;padding:10px 14px;font:13px/1.4 sans-serif;';
+        box.onclick = function () { box.remove(); };
+        document.documentElement.appendChild(box);
+      }
+      var file = (e.filename || '').split('/').pop();
+      box.textContent = '⚠ Ошибка: ' + e.message + ' (' + file + ', строка ' + e.lineno + ')';
+    });
+  </script>
 </head>
 <body>
 
@@ -20,9 +35,13 @@
   <input type="radio" name="theme" id="t-diva" class="theme-radio" checked>
   <input type="radio" name="theme" id="t-gothic" class="theme-radio">
   <input type="radio" name="theme" id="t-fairy" class="theme-radio">
+  <input type="radio" name="theme" id="t-doll" class="theme-radio">
+  <input type="radio" name="theme" id="t-neon" class="theme-radio">
+  <input type="radio" name="theme" id="t-rainbow" class="theme-radio">
+  <input type="radio" name="theme" id="t-candy" class="theme-radio">
 
   <div class="sparkles" aria-hidden="true"></div>
-    <div class="floaters" aria-hidden="true">
+  <div class="floaters" aria-hidden="true">
     <span style="left:8%;animation-delay:0s">♡</span>
     <span style="left:24%;animation-delay:3s">✦</span>
     <span style="left:45%;animation-delay:6s">★</span>
@@ -40,7 +59,8 @@
 
     <!-- ===================== ГЛАВНАЯ ===================== -->
     <section class="screen" id="home">
-    <p class="reminder" id="reminder" hidden>🌙 Пора на практику, она ждёт тебя ✦ <a href="#practice">Открыть</a></p>
+      <p class="reminder" id="reminder" hidden>🌙 Пора на практику, она ждёт тебя ✦ <a href="#practice">Открыть</a></p>
+
       <div class="hero card glow">
         <p class="hero-small">✦ добро пожаловать, королева ✦</p>
         <h1>Моя жизнь в моих руках</h1>
@@ -48,9 +68,9 @@
           Я хозяйка своей жизни. Я способна изменить свою реальность —
           и я начинаю прямо сейчас.
         </p>
+        <p class="streak" id="streak"></p>
         <a href="#practice" class="btn btn-big">Начать практику дня ♡</a>
-                <button type="button" class="btn btn-ghost btn-enter" data-immersion-open>Войти в мою реальность ✦</button>
-                <p class="streak" id="streak"></p>
+        <button type="button" class="btn btn-ghost btn-enter" data-immersion-open>Войти в мою реальность ✦</button>
       </div>
 
       <h2 class="section-title">Мой путь</h2>
@@ -70,7 +90,7 @@
           <b>Техники</b>
           <small>Сильные способы манифестации</small>
         </a>
-           <a href="#visual" class="tile">
+        <a href="#visual" class="tile">
           <span class="tile-icon">🎬</span>
           <b>Живая визуализация</b>
           <small>Анимированная сцена твоей жизни</small>
@@ -101,8 +121,9 @@
         напиши шаги — мечта без действий остаётся мечтой.
       </p>
 
+      <button type="button" class="btn btn-big btn-enter" data-immersion-open>Войти в мою реальность ✦</button>
+
       <!-- Фото лучшей версии -->
-             <button type="button" class="btn btn-big btn-enter" data-immersion-open>Войти в мою реальность ✦</button>
       <div class="card best-me">
         <h3>✨ Лучшая версия меня</h3>
         <p class="hint">Загрузи фото, на котором ты — такая, какой хочешь быть. Фото останется только на твоём устройстве.</p>
@@ -188,8 +209,8 @@
         <input type="text" data-save="tasks-property-2" placeholder="Шаг 2">
         <input type="text" data-save="tasks-property-3" placeholder="Шаг 3">
       </details>
-    </section>
-          <!-- Доска желаний -->
+
+      <!-- Доска желаний -->
       <div class="card board-card">
         <h3>🌸 Доска желаний</h3>
         <p class="hint">Добавляй картинки своей жизни и подписывай их в настоящем времени: «Я живу в…», «Я езжу на…».</p>
@@ -197,12 +218,14 @@
         <input type="file" id="board-input" accept="image/*" multiple hidden>
         <div class="board" id="board"></div>
       </div>
+    </section>
 
     <!-- ===================== ПРАКТИКА ДНЯ ===================== -->
     <section class="screen" id="practice">
       <h2 class="section-title">🌙 Практика дня</h2>
       <p class="lead">Пять коротких шагов. Отмечай их — и входи в состояние, из которого легко действовать.</p>
       <p class="progress" id="practice-progress"></p>
+
       <div class="card steps">
         <label class="step">
           <input type="checkbox" data-save="practice-1">
@@ -283,7 +306,7 @@
         <summary>🔢 Метод 3-6-9</summary>
         <p>Одно желание записывается как утверждение три раза утром, шесть раз днём и девять раз вечером. Ритм помогает удерживать фокус.</p>
         <p class="tip">Как делать: выбери одну фразу и держи её 21–33 дня, чтобы почувствовать эффект привычки.</p>
-                <label class="field-label" for="t369-phrase">Моя фраза</label>
+        <label class="field-label" for="t369-phrase">Моя фраза</label>
         <div class="field">
           <textarea id="t369-phrase" data-save="t369-phrase" rows="2" placeholder="Я…"></textarea>
           <button type="button" class="mic" data-mic="t369-phrase" aria-label="Голосовой ввод">🎤</button>
@@ -373,7 +396,7 @@
           <b>Волшебная фея</b>
           <small>бирюза, фиолет и лёгкое сияние</small>
         </label>
-         <label for="t-doll" class="theme-card theme-doll">
+        <label for="t-doll" class="theme-card theme-doll">
           <span class="swatch"></span>
           <b>Кукольный поп</b>
           <small>ярко-розовый, пудровый и сиреневый</small>
@@ -394,25 +417,18 @@
           <small>вишня, небесно-голубой и блеск</small>
         </label>
       </div>
-            <div class="card">
-        <h3>⏰ Напоминание о практике</h3>
-        <p class="hint">Если ты откроешь приложение после этого времени, а практика ещё не пройдена, я мягко напомню. Уведомления в фоне появятся позже, вместе с сервером.</p>
-        <input type="time" id="remind-time" data-save="remind-time" value="09:00">
-        <label class="toggle"><input type="checkbox" id="remind-on" data-save="remind-on"> Напоминать</label>
-      </div>
-            <div class="card">
-        <h3>💾 Мои данные</h3>
-        <p class="hint">Все записи хранятся только на этом устройстве. Сохрани копию, чтобы перенести их на другой телефон или компьютер.</p>
-        <button type="button" class="btn" id="backup-save">Сохранить копию</button>
-        <label class="btn btn-ghost" for="backup-load">Загрузить копию</label>
-        <input type="file" id="backup-load" accept="application/json" hidden>
+
+      <div class="card">
+        <h3>🖌 Свои цвета</h3>
+        <p class="hint">Выбери главный и второй цвета. Они применятся ко всему приложению.</p>
+        <div class="color-row">
+          <label>Главный <input type="color" id="color-accent" value="#F45AA5"></label>
+          <label>Второй <input type="color" id="color-accent2" value="#65D6CE"></label>
+        </div>
+        <button type="button" class="btn btn-ghost" id="color-reset">Вернуть цвета темы</button>
       </div>
 
       <div class="card">
-        <h3>🔒 О приложении</h3>
-        <p class="hint">«Я есть» не собирает и не отправляет твои записи, фото и доску желаний: всё остаётся в твоём браузере. Приложение помогает настроиться и действовать, но не заменяет врача, юриста или финансового консультанта и не гарантирует результатов.</p>
-      </div> 
-            <div class="card">
         <h3>🌈 Быстрые цвета</h3>
         <p class="hint">Выбери, что красить, и нажми на цвет.</p>
         <div class="chips">
@@ -421,7 +437,8 @@
         </div>
         <div class="swatches" id="swatches"></div>
       </div>
-            <div class="card">
+
+      <div class="card">
         <h3>🔤 Шрифт заголовков</h3>
         <div class="font-row">
           <button type="button" class="btn btn-ghost" data-font="Pacifico">Pacifico</button>
@@ -434,19 +451,6 @@
 
       <div class="card">
         <h3>🎨 Моя палитра</h3>
-              <div class="card">
-        <h3>🖌 Свои цвета</h3>
-        <p class="hint">Выбери главный и второй цвета. Они применятся ко всему приложению.</p>
-        <div class="color-row">
-          <label>Главный <input type="color" id="color-accent" value="#F45AA5"></label>
-          <label>Второй <input type="color" id="color-accent2" value="#65D6CE"></label>
-          <input type="radio" name="theme" id="t-doll" class="theme-radio">
-         <input type="radio" name="theme" id="t-neon" class="theme-radio">
-         <input type="radio" name="theme" id="t-rainbow" class="theme-radio">
-       <input type="radio" name="theme" id="t-candy" class="theme-radio">
-        </div>
-        <button type="button" class="btn btn-ghost" id="color-reset">Вернуть цвета темы</button>
-      </div>
         <div class="palette">
           <span style="--c:#8B174A"><i></i>Gothic Burgundy</span>
           <span style="--c:#F45AA5"><i></i>Diva Pink</span>
@@ -454,11 +458,36 @@
           <span style="--c:#171522"><i></i>Midnight Black</span>
           <span style="--c:#65D6CE"><i></i>Fairy Turquoise</span>
         </div>
-       
+      </div>
+
+      <div class="card">
+        <h3>⏰ Напоминание о практике</h3>
+        <p class="hint">Если ты откроешь приложение после этого времени, а практика ещё не пройдена, я мягко напомню. Уведомления в фоне появятся позже, вместе с сервером.</p>
+        <input type="time" id="remind-time" data-save="remind-time" value="09:00">
+        <label class="toggle"><input type="checkbox" id="remind-on" data-save="remind-on"> Напоминать</label>
+      </div>
+
+      <div class="card">
+        <h3>📲 Установка</h3>
+        <p class="hint">Если кнопки ниже нет, открой меню Chrome (три точки) и выбери «Установить приложение» или «Добавить на главный экран».</p>
+        <button type="button" class="btn" id="install-btn" hidden>Установить «Я есть»</button>
+      </div>
+
+      <div class="card">
+        <h3>💾 Мои данные</h3>
+        <p class="hint">Все записи хранятся только на этом устройстве. Сохрани копию, чтобы перенести их на другой телефон или компьютер.</p>
+        <button type="button" class="btn" id="backup-save">Сохранить копию</button>
+        <label class="btn btn-ghost" for="backup-load">Загрузить копию</label>
+        <input type="file" id="backup-load" accept="application/json" hidden>
+      </div>
+
+      <div class="card">
+        <h3>🔒 О приложении</h3>
+        <p class="hint">«Я есть» не собирает и не отправляет твои записи, фото и доску желаний: всё остаётся в твоём браузере. Приложение помогает настроиться и действовать, но не заменяет врача, юриста или финансового консультанта и не гарантирует результатов.</p>
       </div>
     </section>
 
-        <!-- ===================== ЖИВАЯ ВИЗУАЛИЗАЦИЯ ===================== -->
+    <!-- ===================== ЖИВАЯ ВИЗУАЛИЗАЦИЯ ===================== -->
     <section class="screen" id="visual">
       <h2 class="section-title">🎬 Живая визуализация</h2>
       <p class="lead">Выбери сферу и время. Я проведу тебя по шагам: дыхание, картинка, звуки, ощущения и твои слова из «Моей реальности». Вокруг будет жить анимированная сцена.</p>
@@ -490,7 +519,7 @@
       </div>
     </section>
 
-        <!-- ===================== РОМАНТИЗАЦИЯ ===================== -->
+    <!-- ===================== РОМАНТИЗАЦИЯ ===================== -->
     <section class="screen" id="romantic">
       <h2 class="section-title">🌹 Романтизация жизни</h2>
       <p class="lead">Романтизация — это умение замечать красоту в обычных моментах и делать повседневность особенной. Когда ты живёшь красиво уже сейчас, состояние изобилия становится привычным.</p>
@@ -520,7 +549,26 @@
       </div>
 
       <h2 class="section-title">🎧 Музыка</h2>
-      <p class="lead">Нажми на сервис, и откроется поиск по этой теме. Ниже можно сохранить свои плейлисты.</p>
+      <p class="lead">Слушай прямо в приложении: свою музыку, подборки и плейлисты по ссылке. Кнопки поиска ниже откроют нужный сервис.</p>
+
+      <div class="card" id="featured-card" hidden>
+        <h3>✨ Подборки «Я есть»</h3>
+        <div id="featured-embeds"></div>
+      </div>
+
+      <div class="card">
+        <h3>🎵 Плеер</h3>
+        <p class="player-title" id="player-title">Выбери трек</p>
+        <audio id="player-audio" controls preload="none"></audio>
+        <div class="playlist-links">
+          <button type="button" class="btn btn-ghost mini" id="player-prev">⏮ Назад</button>
+          <button type="button" class="btn btn-ghost mini" id="player-next">Вперёд ⏭</button>
+        </div>
+        <div id="track-list"></div>
+        <label class="btn btn-ghost" for="track-input">+ Добавить треки с устройства</label>
+        <input type="file" id="track-input" accept="audio/*" multiple hidden>
+        <p class="hint">Треки с устройства играют только у тебя и никуда не загружаются. После закрытия приложения их нужно выбрать снова.</p>
+      </div>
 
       <div class="card">
         <h3>🔮 Для манифестации</h3>
@@ -534,7 +582,7 @@
 
       <div class="card">
         <h3>💿 Мои плейлисты</h3>
-        <p class="hint">Вставь ссылку на свой плейлист и дай ему название.</p>
+        <p class="hint">Вставь ссылку на плейлист Spotify или YouTube, и он заиграет прямо здесь. Другие ссылки откроются в своём сервисе.</p>
         <input type="text" id="pl-name" placeholder="Название, например «Утро королевы»">
         <input type="url" id="pl-url" placeholder="https://…">
         <button type="button" class="btn" id="pl-add">Добавить</button>
@@ -555,7 +603,8 @@
     <a href="#money"      data-nav="money"><span>💸</span>Деньги</a>
     <a href="#style"      data-nav="style"><span>🎀</span>Стиль</a>
   </nav>
-    <!-- Режим погружения -->
+
+  <!-- Режим погружения -->
   <div class="immersion" id="immersion" hidden>
     <div class="immersion-bg" id="immersion-bg"></div>
     <button type="button" class="immersion-close" id="immersion-close" aria-label="Закрыть">✕</button>
@@ -563,7 +612,8 @@
     <p class="immersion-line" id="immersion-line"></p>
     <p class="immersion-hint">нажми на экран, чтобы идти дальше</p>
   </div>
-    <!-- Живая визуализация -->
+
+  <!-- Живая визуализация -->
   <div class="viz" id="viz" hidden>
     <canvas id="viz-canvas"></canvas>
     <button type="button" class="immersion-close" id="viz-close" aria-label="Закрыть">✕</button>
