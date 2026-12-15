@@ -317,7 +317,16 @@ const immersionSources = [
   { key: 'reality-career', title: '💼 Карьера' },
   { key: 'reality-travel', title: '✈️ Путешествия' },
   { key: 'reality-sport', title: '🏆 Спорт' },
-  { key: 'reality-property', title: '🏡 Имущество' }
+  { key: 'reality-property', title: '🏡 Имущество' },
+    { key: 'reality-property', title: '🏡 Имущество' },
+  { key: 'reality-love', title: '💞 Любовь и отношения' },
+  { key: 'reality-health', title: '🌿 Здоровье и энергия' },
+  { key: 'reality-family', title: '👪 Семья' },
+  { key: 'reality-growth', title: '📚 Саморазвитие' },
+  { key: 'reality-creative', title: '🎨 Творчество' },
+  { key: 'reality-friends', title: '🥂 Друзья и окружение' },
+  { key: 'reality-peace', title: '🕊 Душевный покой' },
+  { key: 'reality-custom', title: '✨ Своя сфера' }
 ];
 
 let immersionLines = [];
@@ -533,7 +542,33 @@ document.addEventListener('pointerdown', function (event) {
 
 // ===== Часть 10. Установка как приложение (PWA) =====
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(function () {});
+  // был ли уже сервис-воркер до этого (чтобы не перезагружать при самой первой установке)
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || reloading) return;
+    reloading = true;
+
+    const busy = document.querySelector('#immersion:not([hidden]), #viz:not([hidden])');
+    if (busy) {
+      // идёт погружение или визуализация: не прерываем, обновимся при следующем открытии
+      return;
+    }
+    if (typeof showToast === 'function') showToast('Вышла новая версия ✨ Обновляю…');
+    setTimeout(function () { location.reload(); }, 1500);
+  });
+
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+    .then(function (reg) {
+      // проверяем обновления при каждом возвращении в приложение
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) reg.update().catch(function () {});
+      });
+      // и раз в час, если приложение открыто долго
+      setInterval(function () { reg.update().catch(function () {}); }, 60 * 60 * 1000);
+    })
+    .catch(function () {});
 }
 
 // ===== Часть 11. Напоминание о практике =====
@@ -653,7 +688,16 @@ const scenes = {
   career:   { symbols: ['👑', '★', '✦', '💼'],  vx: 0,   vy: -1 },
   travel:   { symbols: ['✈️', '☁️', '🌴', '✦'], vx: 1.2, vy: 0 },
   sport:    { symbols: ['⚡', '🔥', '✦', '💪'], vx: 0,   vy: -1.6 },
-  property: { symbols: ['🏡', '🔑', '🌙', '✦'], vx: 0,   vy: -0.6 }
+  property: { symbols: ['🏡', '🔑', '🌙', '✦'], vx: 0,   vy: -0.6 },
+    property: { symbols: ['🏡', '🔑', '🌙', '✦'], vx: 0,   vy: -0.6 },
+  love:     { symbols: ['💖', '💞', '🌹', '✦'], vx: 0,   vy: -0.8 },
+  health:   { symbols: ['🌿', '🍃', '💧', '✦'], vx: 0,   vy: -0.7 },
+  family:   { symbols: ['🌼', '💛', '🏠', '✦'], vx: 0,   vy: 0.7 },
+  growth:   { symbols: ['📚', '💡', '🦋', '✦'], vx: 0,   vy: -1 },
+  creative: { symbols: ['🎨', '🎶', '🦋', '✦'], vx: 1,   vy: 0 },
+  friends:  { symbols: ['🥂', '🎀', '💫', '✦'], vx: 0,   vy: -1.1 },
+  peace:    { symbols: ['🕊', '☁️', '🌙', '✦'], vx: 0.6, vy: 0 },
+  custom:   { symbols: ['✦', '💖', '🌟', '🦋'], vx: 0,   vy: -0.9 }
 };
 
 const vizPhases = [
@@ -1244,3 +1288,282 @@ trackInput.addEventListener('change', function () {
 });
 
 renderTracks();
+// ===== Часть 18. Поделиться, карточка-аффирмация, поддержка =====
+
+// Сюда впиши ссылку, где тебя можно поблагодарить (Boosty, банковская ссылка и т. д.).
+// Пока строка пустая, карточка «Поддержать» скрыта.
+const SUPPORT_URL = '';
+
+const supportCard = document.getElementById('support-card');
+const supportBtn = document.getElementById('support-btn');
+if (isValidUrl(SUPPORT_URL)) {
+  supportBtn.href = SUPPORT_URL;
+  supportCard.hidden = false;
+}
+
+// --- поделиться приложением ---
+document.getElementById('share-app').addEventListener('click', function () {
+  const data = {
+    title: 'Я есть',
+    text: 'Приложение для манифестации и жизни из желаемого состояния ✦',
+    url: location.href.split('#')[0]
+  };
+
+  if (navigator.share) {
+    navigator.share(data).catch(function () {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(data.url).then(function () {
+      showToast('Ссылка скопирована ✦');
+    });
+  } else {
+    showToast(data.url);
+  }
+});
+
+// --- карточка-аффирмация ---
+const cardTextEl = document.getElementById('card-text');
+const cardPreview = document.getElementById('card-preview');
+const cardActions = document.getElementById('card-actions');
+const cardDownload = document.getElementById('card-download');
+let cardCanvas = null;
+
+function wrapText(ctx, text, maxWidth) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let line = '';
+
+  words.forEach(function (word) {
+    const test = line ? line + ' ' + word : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  });
+
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawCard() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const ctx = canvas.getContext('2d');
+
+  // цвета берём из текущей темы
+  const css = getComputedStyle(document.body);
+  const bg1 = css.getPropertyValue('--bg-1').trim() || '#171522';
+  const bg2 = css.getPropertyValue('--bg-2').trim() || '#2a1442';
+  const accent = css.getPropertyValue('--accent').trim() || '#F45AA5';
+  const accent2 = css.getPropertyValue('--accent-2').trim() || '#65D6CE';
+  const font = css.getPropertyValue('--font-title').trim() || 'cursive';
+
+  const gradient = ctx.createLinearGradient(0, 0, 1080, 1920);
+  gradient.addColorStop(0, bg1);
+  gradient.addColorStop(1, bg2);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // свечение
+  const glow = ctx.createRadialGradient(540, 860, 50, 540, 860, 800);
+  glow.addColorStop(0, accent);
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.globalAlpha = 0.35;
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 1080, 1920);
+
+  // блёстки
+  ctx.fillStyle = '#ffffff';
+  for (let i = 0; i < 46; i++) {
+    ctx.globalAlpha = 0.25 + Math.random() * 0.6;
+    ctx.fillStyle = i % 3 === 0 ? accent2 : '#ffffff';
+    ctx.font = (18 + Math.random() * 40) + 'px serif';
+    ctx.fillText('✦', Math.random() * 1080, Math.random() * 1920);
+  }
+  ctx.globalAlpha = 1;
+
+  // рамка
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 6;
+  ctx.globalAlpha = 0.8;
+  ctx.strokeRect(60, 60, 960, 1800);
+  ctx.globalAlpha = 1;
+
+  // текст: уменьшаем шрифт, пока всё не поместится
+  const text = cardTextEl.value.trim() || 'Я есть';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 30;
+
+  let size = 130;
+  let lines = [];
+  while (size > 50) {
+    ctx.font = size + 'px ' + font;
+    lines = wrapText(ctx, text, 800);
+    if (lines.length * size * 1.35 < 1000) break;
+    size -= 6;
+  }
+
+  const lineHeight = size * 1.35;
+  const startY = 860 - ((lines.length - 1) * lineHeight) / 2;
+  lines.forEach(function (line, i) {
+    ctx.fillText(line, 540, startY + i * lineHeight);
+  });
+
+  // подпись
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = accent2;
+  ctx.font = '56px ' + font;
+  ctx.fillText('Я есть ✦', 540, 1740);
+
+  return canvas;
+}
+
+document.getElementById('card-make').addEventListener('click', function () {
+  const draw = function () {
+    cardCanvas = drawCard();
+    const url = cardCanvas.toDataURL('image/png');
+    cardPreview.src = url;
+    cardPreview.hidden = false;
+    cardDownload.href = url;
+    cardActions.hidden = false;
+  };
+
+  // ждём загрузки шрифтов, чтобы картинка была красивой
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(draw);
+  } else {
+    draw();
+  }
+});
+
+document.getElementById('card-share').addEventListener('click', function () {
+  if (!cardCanvas) return;
+
+  cardCanvas.toBlob(function (blob) {
+    const file = new File([blob], 'ya-est-affirmation.png', { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'Я есть' }).catch(function () {});
+    } else {
+      showToast('Нажми «Скачать», чтобы сохранить картинку ✦');
+    }
+  });
+});
+
+// --- подсказка по установке ---
+const installHint = document.getElementById('install-hint');
+const userAgent = navigator.userAgent;
+
+if (window.matchMedia('(display-mode: standalone)').matches) {
+  installHint.textContent = 'Приложение уже установлено ✦';
+} else if (/Telegram|Instagram|FBAN|FBAV|; wv\)/i.test(userAgent)) {
+  installHint.textContent = 'Ты открыла приложение внутри другого приложения. Скопируй ссылку и открой её в Chrome, тогда появится установка.';
+} else if (/OPR\/|Opera|UCBrowser|MiuiBrowser|PHX/i.test(userAgent)) {
+  installHint.textContent = 'Похоже, это не Chrome. Не все браузеры умеют устанавливать приложения: открой ссылку в Chrome.';
+}
+
+// ===== Часть 19. Ежедневный сброс и счётчики =====
+// Поля с пометкой data-daily очищаются каждый новый день
+if (localStorage.getItem('yaest-daily-day') !== today) {
+  document.querySelectorAll('[data-daily]').forEach(function (el) {
+    if (el.type === 'checkbox') {
+      el.checked = false;
+      localStorage.setItem('yaest-' + el.dataset.save, false);
+    } else {
+      el.value = '';
+      localStorage.setItem('yaest-' + el.dataset.save, '');
+    }
+  });
+  localStorage.setItem('yaest-daily-day', today);
+}
+
+// Счётчики (кнопка +1, сбрасываются каждый день)
+document.querySelectorAll('[data-counter]').forEach(function (btn) {
+  const name = btn.dataset.counter;
+  const valueEl = document.querySelector('[data-counter-value="' + name + '"]');
+  const resetBtn = document.querySelector('[data-counter-reset="' + name + '"]');
+  const key = 'yaest-counter-' + name;
+  const dayKey = key + '-day';
+
+  if (localStorage.getItem(dayKey) !== today) {
+    localStorage.setItem(key, 0);
+    localStorage.setItem(dayKey, today);
+  }
+
+  function show() {
+    valueEl.textContent = localStorage.getItem(key) || 0;
+  }
+
+  btn.addEventListener('click', function () {
+    localStorage.setItem(key, Number(localStorage.getItem(key) || 0) + 1);
+    show();
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      localStorage.setItem(key, 0);
+      show();
+    });
+  }
+
+  show();
+});
+
+// ===== Часть 20. Журнал денежных радостей =====
+const mlogInput = document.getElementById('mlog-text');
+const mlogList = document.getElementById('mlog-list');
+let moneyLog = [];
+try {
+  moneyLog = JSON.parse(localStorage.getItem('yaest-money-log') || '[]');
+} catch (error) {
+  moneyLog = [];
+}
+
+function saveMoneyLog() {
+  localStorage.setItem('yaest-money-log', JSON.stringify(moneyLog));
+}
+
+function renderMoneyLog() {
+  mlogList.innerHTML = '';
+
+  moneyLog.forEach(function (item, index) {
+    const li = document.createElement('li');
+
+    const date = document.createElement('small');
+    date.textContent = item.date;
+
+    const text = document.createElement('span');
+    text.textContent = item.text;
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.textContent = '✕';
+    del.setAttribute('aria-label', 'Удалить запись');
+    del.addEventListener('click', function () {
+      moneyLog.splice(index, 1);
+      saveMoneyLog();
+      renderMoneyLog();
+    });
+
+    li.append(date, text, del);
+    mlogList.appendChild(li);
+  });
+}
+
+document.getElementById('mlog-add').addEventListener('click', function () {
+  const text = mlogInput.value.trim();
+  if (!text) return;
+
+  moneyLog.unshift({ date: today, text: text });
+  moneyLog = moneyLog.slice(0, 100);
+  saveMoneyLog();
+  mlogInput.value = '';
+  renderMoneyLog();
+});
+
+renderMoneyLog();

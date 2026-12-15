@@ -1,4 +1,5 @@
-const CACHE = 'yaest-v1';
+// Меняй номер версии при каждой загрузке обновления на GitHub
+const CACHE = 'yaest-v2';
 const FILES = [
   './', './index.html', './style.css', './script.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
@@ -30,7 +31,7 @@ self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) return;
 
   event.respondWith(
-    fetch(event.request)
+       fetch(event.request, { cache: 'no-cache' })
       .then(function (response) {
         // кэшируем только обычные ответы (не куски аудио)
         if (response.status === 200 && !event.request.headers.has('range')) {

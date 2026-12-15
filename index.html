@@ -110,6 +110,17 @@
       <div class="card quote">
         <p>«Сначала состояние — потом действие. Я действую из изобилия, а не из нехватки».</p>
       </div>
+            <div class="card share-card">
+        <h3>💌 Поделись с подругой</h3>
+        <p class="hint">Если «Я есть» тебе нравится, отправь ссылку тем, кому это тоже может помочь.</p>
+        <button type="button" class="btn" id="share-app">Поделиться приложением</button>
+      </div>
+
+      <div class="card" id="support-card" hidden>
+        <h3>💖 Поддержать автора</h3>
+        <p class="hint">Приложение бесплатное. Если оно помогло тебе, можешь поблагодарить автора: это добровольно и по желанию.</p>
+        <a class="btn" id="support-btn" target="_blank" rel="noopener noreferrer">Поблагодарить автора</a>
+      </div>
     </section>
 
     <!-- ===================== МОЯ РЕАЛЬНОСТЬ ===================== -->
@@ -210,6 +221,112 @@
         <input type="text" data-save="tasks-property-3" placeholder="Шаг 3">
       </details>
 
+            <h3 class="more-title">Ещё сферы</h3>
+
+      <details class="sphere card">
+        <summary><span>💞</span> Любовь и отношения</summary>
+        <label class="field-label" for="r-love">Моя реальность в сфере «Любовь и отношения»</label>
+        <div class="field">
+          <textarea id="r-love" data-save="reality-love" rows="5" placeholder="Рядом со мной человек, который любит и ценит меня. Мы…"></textarea>
+          <button type="button" class="mic" data-mic="r-love" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-love-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-love-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-love-3" placeholder="Шаг 3">
+      </details>
+
+      <details class="sphere card">
+        <summary><span>🌿</span> Здоровье и энергия</summary>
+        <label class="field-label" for="r-health">Моя реальность в сфере «Здоровье и энергия»</label>
+        <div class="field">
+          <textarea id="r-health" data-save="reality-health" rows="5" placeholder="Моё тело сильное и здоровое, у меня много энергии…"></textarea>
+          <button type="button" class="mic" data-mic="r-health" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-health-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-health-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-health-3" placeholder="Шаг 3">
+      </details>
+
+      <details class="sphere card">
+        <summary><span>👪</span> Семья</summary>
+        <label class="field-label" for="r-family">Моя реальность в сфере «Семья»</label>
+        <div class="field">
+          <textarea id="r-family" data-save="reality-family" rows="5" placeholder="В моей семье тепло, мы понимаем и поддерживаем друг друга…"></textarea>
+          <button type="button" class="mic" data-mic="r-family" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-family-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-family-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-family-3" placeholder="Шаг 3">
+      </details>
+
+      <details class="sphere card">
+        <summary><span>📚</span> Саморазвитие и учёба</summary>
+        <label class="field-label" for="r-growth">Моя реальность в сфере «Саморазвитие и учёба»</label>
+        <div class="field">
+          <textarea id="r-growth" data-save="reality-growth" rows="5" placeholder="Я постоянно расту и учусь, я умею…"></textarea>
+          <button type="button" class="mic" data-mic="r-growth" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-growth-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-growth-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-growth-3" placeholder="Шаг 3">
+      </details>
+
+      <details class="sphere card">
+        <summary><span>🎨</span> Творчество</summary>
+        <label class="field-label" for="r-creative">Моя реальность в сфере «Творчество»</label>
+        <div class="field">
+          <textarea id="r-creative" data-save="reality-creative" rows="5" placeholder="Я создаю то, что вдохновляет меня и других…"></textarea>
+          <button type="button" class="mic" data-mic="r-creative" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-creative-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-creative-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-creative-3" placeholder="Шаг 3">
+      </details>
+
+      <details class="sphere card">
+        <summary><span>🥂</span> Друзья и окружение</summary>
+        <label class="field-label" for="r-friends">Моя реальность в сфере «Друзья и окружение»</label>
+        <div class="field">
+          <textarea id="r-friends" data-save="reality-friends" rows="5" placeholder="Вокруг меня близкие люди, которые поддерживают меня…"></textarea>
+          <button type="button" class="mic" data-mic="r-friends" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-friends-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-friends-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-friends-3" placeholder="Шаг 3">
+      </details>
+
+      <details class="sphere card">
+        <summary><span>🕊</span> Душевный покой</summary>
+        <label class="field-label" for="r-peace">Моя реальность в сфере «Душевный покой»</label>
+        <div class="field">
+          <textarea id="r-peace" data-save="reality-peace" rows="5" placeholder="Внутри меня тишина и спокойствие, мне легко…"></textarea>
+          <button type="button" class="mic" data-mic="r-peace" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-peace-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-peace-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-peace-3" placeholder="Шаг 3">
+      </details>
+
+      <details class="sphere card">
+        <summary><span>✨</span> Своя сфера</summary>
+        <label class="field-label" for="r-custom">Моя реальность в сфере «Своя сфера»</label>
+        <div class="field">
+          <textarea id="r-custom" data-save="reality-custom" rows="5" placeholder="Здесь я описываю то, что важно именно мне…"></textarea>
+          <button type="button" class="mic" data-mic="r-custom" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <p class="field-label">Шаги на эту неделю (обязательно) ✦</p>
+        <input type="text" data-save="tasks-custom-1" placeholder="Шаг 1">
+        <input type="text" data-save="tasks-custom-2" placeholder="Шаг 2">
+        <input type="text" data-save="tasks-custom-3" placeholder="Шаг 3">
+      </details>
+
       <!-- Доска желаний -->
       <div class="card board-card">
         <h3>🌸 Доска желаний</h3>
@@ -260,6 +377,21 @@
         <div class="field">
           <textarea id="gratitude" data-save="gratitude-today" rows="4" placeholder="Я благодарна за…"></textarea>
           <button type="button" class="mic" data-mic="gratitude" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </div>
+    
+      <div class="card">
+        <h3>🖼 Карточка-аффирмация</h3>
+        <p class="hint">Сделай красивую картинку со своей фразой: для сторис, обоев или подруги. Цвета берутся из твоей темы.</p>
+        <div class="field">
+          <textarea id="card-text" data-save="card-text" rows="2">Я хозяйка своей жизни</textarea>
+          <button type="button" class="mic" data-mic="card-text" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <button type="button" class="btn" id="card-make">Создать картинку</button>
+        <img id="card-preview" class="card-preview" alt="Карточка-аффирмация" hidden>
+        <div class="playlist-links" id="card-actions" hidden>
+          <button type="button" class="btn mini" id="card-share">Поделиться</button>
+          <a class="btn btn-ghost mini" id="card-download" download="ya-est-affirmation.png">Скачать</a>
         </div>
       </div>
 
@@ -330,6 +462,79 @@
         <p>Ты собираешь картинки, которые отражают твою жизнь, и смотришь на них регулярно. В приложении мы позже добавим создание доски прямо здесь.</p>
         <p class="tip">Как делать: подписывай каждую картинку в настоящем времени: «Я живу в…», «Я езжу на…».</p>
       </details>
+            <details class="tech card">
+        <summary>🎭 «Как будто уже есть»</summary>
+        <p>Ты ведёшь себя так, как вела бы себя, если бы твоя желаемая реальность уже была настоящей: как ходишь, говоришь, что выбираешь. Так состояние становится привычным, а не далёким.</p>
+        <p class="tip">Как делать: выбери одно маленькое действие на сегодня «как будто уже» и сделай его.</p>
+        <label class="field-label" for="actas-today">Сегодня я поведу себя так, как будто уже…</label>
+        <div class="field">
+          <textarea id="actas-today" data-save="actas-today" data-daily rows="2" placeholder="Я выберу… я скажу… я куплю…"></textarea>
+          <button type="button" class="mic" data-mic="actas-today" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <label class="toggle"><input type="checkbox" data-save="actas-done" data-daily> Сделала сегодня</label>
+      </details>
+
+      <details class="tech card">
+        <summary>💌 Письмо Вселенной</summary>
+        <p>Ты пишешь письмо о своей жизни так, будто всё уже случилось, и благодаришь за это. Письмо помогает собрать мысли и почувствовать радость заранее.</p>
+        <p class="tip">Как делать: начни со слов «Дорогая Вселенная, спасибо за…» и пиши в настоящем времени, с деталями и чувствами.</p>
+        <div class="field">
+          <textarea id="letter-universe" data-save="letter-universe" rows="7" placeholder="Дорогая Вселенная, спасибо за…"></textarea>
+          <button type="button" class="mic" data-mic="letter-universe" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </details>
+
+      <details class="tech card">
+        <summary>🔁 Метод 55×5</summary>
+        <p>Одну фразу ты пишешь 55 раз в день в течение 5 дней подряд. Повторение помогает удерживать фокус и убеждённость.</p>
+        <p class="tip">Как делать: выбери одну фразу в настоящем времени и пиши её в тетради. После каждого дня отмечай его ниже.</p>
+        <div class="field">
+          <textarea id="m555-phrase" data-save="m555-phrase" rows="2" placeholder="Моя фраза: Я…"></textarea>
+          <button type="button" class="mic" data-mic="m555-phrase" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <div class="t369">
+          <label><input type="checkbox" data-save="m555-d1"> День 1</label>
+          <label><input type="checkbox" data-save="m555-d2"> День 2</label>
+          <label><input type="checkbox" data-save="m555-d3"> День 3</label>
+          <label><input type="checkbox" data-save="m555-d4"> День 4</label>
+          <label><input type="checkbox" data-save="m555-d5"> День 5</label>
+        </div>
+      </details>
+
+      <details class="tech card">
+        <summary>🪞 Работа с зеркалом</summary>
+        <p>Ты смотришь себе в глаза и произносишь утверждения о себе вслух. Так проще привыкнуть к новому образу себя и говорить с собой тепло.</p>
+        <p class="tip">Как делать: 1–2 минуты утром, говори спокойно и ласково, как любимой подруге.</p>
+        <label class="field-label" for="mirror-phrase">Моя фраза для зеркала</label>
+        <div class="field">
+          <textarea id="mirror-phrase" data-save="mirror-phrase" rows="2" placeholder="Я красивая, сильная и достойная…"></textarea>
+          <button type="button" class="mic" data-mic="mirror-phrase" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <label class="toggle"><input type="checkbox" data-save="mirror-done" data-daily> Сделала сегодня</label>
+      </details>
+
+      <details class="tech card">
+        <summary>🌺 Хоопонопоно</summary>
+        <p>Практика из четырёх фраз: «Прости меня», «Мне жаль», «Спасибо», «Я тебя люблю». Их мягко повторяют, думая о ситуации или чувстве, которое хочется отпустить.</p>
+        <p class="tip">Как делать: подумай о том, что тебя тревожит, и спокойно повтори фразы несколько раз. Счётчик ниже помогает не сбиться.</p>
+        <div class="counter-row">
+          <button type="button" class="btn mini" data-counter="hoopono">+1 повтор</button>
+          <span>Сегодня: <b data-counter-value="hoopono">0</b></span>
+          <button type="button" class="btn btn-ghost mini" data-counter-reset="hoopono">Сбросить</button>
+        </div>
+      </details>
+
+      <details class="tech card">
+        <summary>🌙 Метод подушки</summary>
+        <p>Перед сном ты записываешь желание на листке, кладёшь его под подушку и засыпаешь с мыслью о нём. Это простой ритуал, который задаёт настроение ночи и утра.</p>
+        <p class="tip">Как делать: напиши желание в настоящем времени, скажи «Спасибо, это уже со мной» и засыпай, представляя, как радуешься.</p>
+        <div class="field">
+          <textarea id="pillow-wish" data-save="pillow-wish" rows="3" placeholder="Моё желание: у меня есть…"></textarea>
+          <button type="button" class="mic" data-mic="pillow-wish" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <label class="toggle"><input type="checkbox" data-save="pillow-done" data-daily> Сделала сегодня</label>
+      </details>
+
     </section>
 
     <!-- ===================== ДЕНЬГИ ===================== -->
@@ -373,6 +578,41 @@
         <p>Состояние изобилия работает вместе с действиями: отложить сумму, изучить навык, предложить свои услуги, составить бюджет. Запиши шаг в «Моей реальности», сфера «Деньги».</p>
         <a href="#reality" class="btn btn-ghost">Перейти к шагам</a>
       </details>
+            <div class="card">
+        <h3>🧠 Моя мысль о деньгах</h3>
+        <p class="hint">Какая мысль о деньгах тебе мешает? Запиши её и замени новой, более опорной. Это упражнение на мышление и привычки, а не финансовый совет.</p>
+        <label class="field-label" for="belief-old">Мешающая мысль</label>
+        <div class="field">
+          <textarea id="belief-old" data-save="money-old-belief" rows="2" placeholder="Например: деньги достаются тяжело"></textarea>
+          <button type="button" class="mic" data-mic="belief-old" aria-label="Голосовой ввод">🎤</button>
+        </div>
+        <label class="field-label" for="belief-new">Новая мысль</label>
+        <div class="field">
+          <textarea id="belief-new" data-save="money-new-belief" rows="2" placeholder="Например: я нахожу лёгкие и приятные способы зарабатывать"></textarea>
+          <button type="button" class="mic" data-mic="belief-new" aria-label="Голосовой ввод">🎤</button>
+        </div>
+      </div>
+
+      <div class="card cheque">
+        <h3>🧾 Чек изобилия</h3>
+        <p class="hint">Символическая картинка твоей цели для визуализации, а не настоящий платёжный документ.</p>
+        <div class="cheque-body">
+          <div class="cheque-row"><span>Кому</span><input type="text" data-save="cheque-to" placeholder="Мне"></div>
+          <div class="cheque-row"><span>Сумма</span><input type="text" data-save="cheque-sum" placeholder="Моя цель"></div>
+          <div class="cheque-row"><span>За что</span><input type="text" data-save="cheque-for" placeholder="За мои идеи и труд"></div>
+          <div class="cheque-row"><span>Срок</span><input type="text" data-save="cheque-date" placeholder="До какого времени"></div>
+          <p class="cheque-sign">Подпись: Я есть ✦</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🪙 Журнал денежных радостей</h3>
+        <p class="hint">Записывай, когда деньги пришли или ты потратила их с удовольствием. Так ты учишься замечать изобилие.</p>
+        <input type="text" id="mlog-text" placeholder="Например: получила оплату за заказ">
+        <button type="button" class="btn" id="mlog-add">Записать</button>
+        <ul class="mlog" id="mlog-list"></ul>
+      </div>
+      
     </section>
 
     <!-- ===================== МОЙ СТИЛЬ ===================== -->
@@ -469,7 +709,7 @@
 
       <div class="card">
         <h3>📲 Установка</h3>
-        <p class="hint">Если кнопки ниже нет, открой меню Chrome (три точки) и выбери «Установить приложение» или «Добавить на главный экран».</p>
+        <p class="hint" id="install-hint">Если кнопки ниже нет, открой меню Chrome (три точки) и выбери «Установить приложение» или «Добавить на главный экран».</p>
         <button type="button" class="btn" id="install-btn" hidden>Установить «Я есть»</button>
       </div>
 
@@ -494,12 +734,20 @@
 
       <div class="card glow">
         <h3>Сцена</h3>
-        <div class="chips" id="viz-scenes">
+         <div class="chips" id="viz-scenes">
           <button type="button" class="chip active" data-scene="money">💰 Деньги</button>
           <button type="button" class="chip" data-scene="career">💼 Карьера</button>
           <button type="button" class="chip" data-scene="travel">✈️ Путешествия</button>
           <button type="button" class="chip" data-scene="sport">🏆 Спорт</button>
           <button type="button" class="chip" data-scene="property">🏡 Имущество</button>
+          <button type="button" class="chip" data-scene="love">💞 Любовь</button>
+          <button type="button" class="chip" data-scene="health">🌿 Здоровье</button>
+          <button type="button" class="chip" data-scene="family">👪 Семья</button>
+          <button type="button" class="chip" data-scene="growth">📚 Развитие</button>
+          <button type="button" class="chip" data-scene="creative">🎨 Творчество</button>
+          <button type="button" class="chip" data-scene="friends">🥂 Друзья</button>
+          <button type="button" class="chip" data-scene="peace">🕊 Покой</button>
+          <button type="button" class="chip" data-scene="custom">✨ Своя</button>
         </div>
 
         <h3>Длительность</h3>
